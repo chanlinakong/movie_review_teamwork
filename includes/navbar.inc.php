@@ -23,6 +23,7 @@
           <li class="nav-item"><a class="nav-link <?= ($currentPage == 'user_site/home') ? 'active' : '' ?>" href="<?= $bashUrl ?>?page=user_site/home">Home</a></li>
           <li class="nav-item"><a class="nav-link <?= ($currentPage == 'user_site/movies' || $currentPage == 'user_site/movie_detail') ? 'active' : '' ?>" href="<?= $bashUrl ?>?page=user_site/movies">Movies</a></li>
           <li class="nav-item"><a class="nav-link <?= ($currentPage == 'user_site/my_review') ? 'active' : '' ?>" href="<?= $bashUrl ?>?page=user_site/my_review">My Reviews</a></li>
+           <li class="nav-item"><a class="nav-link <?= ($currentPage == 'user_site/my_watchlist') ? 'active' : '' ?>" href="<?= $bashUrl ?>?page=user_site/my_watchlist">Watchlist</a></li>
         <?php } ?>
 
         <!-- Auth Dropdown -->

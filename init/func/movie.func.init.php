@@ -301,4 +301,103 @@ function getUserReviewdMovie($movie_id, $user_id)
 
     return null;
 }
+
+
+function getMoviesByCurrentMovieGenres($current_movie_id, $limit = 12) {
+    global $db;
+
+    // Step 1: Get genres of the current movie
+    $genre_sql = "
+        SELECT genre_id
+        FROM tbl_movies_genres
+        WHERE movie_id = ?
+    ";
+    $stmt = $db->prepare($genre_sql);
+    $stmt->bind_param("i", $current_movie_id);
+    $stmt->execute();
+    $genre_result = $stmt->get_result();
+
+    $genre_ids = [];
+    while ($row = $genre_result->fetch_assoc()) {
+        $genre_ids[] = $row['genre_id'];
+    }
+
+    // If no genres found, return fallback (latest movies)
+    if (empty($genre_ids)) {
+        $fallback_sql = "
+            SELECT m.movie_id, m.title, m.poster, IFNULL(AVG(r.rating),0) AS avg_rating
+            FROM tbl_movies m
+            LEFT JOIN tbl_reviews r ON m.movie_id = r.movie_id
+            WHERE m.movie_id != ?
+            GROUP BY m.movie_id
+            ORDER BY m.release_date DESC
+            LIMIT ?
+        ";
+        $stmt = $db->prepare($fallback_sql);
+        $stmt->bind_param("ii", $current_movie_id, $limit);
+        $stmt->execute();
+        return $stmt->get_result();
+    }
+
+    // Step 2: Get other movies with same genres
+    // Build placeholders for prepared statement
+    $placeholders = implode(',', array_fill(0, count($genre_ids), '?'));
+
+    // Prepare types for bind_param
+    $types = str_repeat('i', count($genre_ids)) . 'ii'; // genres + exclude + limit
+
+    $sql = "
+        SELECT m.movie_id, m.title, m.poster, IFNULL(AVG(r.rating),0) AS avg_rating
+        FROM tbl_movies m
+        LEFT JOIN tbl_reviews r ON m.movie_id = r.movie_id
+        LEFT JOIN tbl_movies_genres mg ON m.movie_id = mg.movie_id
+        WHERE mg.genre_id IN ($placeholders)
+          AND m.movie_id != ?
+        GROUP BY m.movie_id
+        ORDER BY RAND()
+        LIMIT ?
+    ";
+
+    $stmt = $db->prepare($sql);
+
+    // Merge params: genre_ids + exclude_movie_id + limit
+    $params = array_merge($genre_ids, [$current_movie_id, $limit]);
+
+    // Bind params dynamically
+    $stmt->bind_param($types, ...$params);
+    $stmt->execute();
+    return $stmt->get_result();
+}
+function getUserWatchlist($user_id) {
+    global $db;
+    $stmt = $db->prepare("
+        SELECT m.movie_id, m.title, m.poster, m.release_date, m.duration, m.description,
+               l.language_title,
+               IFNULL(AVG(r.rating), 0) AS avg_rating
+        FROM tbl_watchlist w
+        JOIN tbl_movies m ON w.movie_id = m.movie_id
+        JOIN tbl_languages l ON m.language_id = l.language_id
+        LEFT JOIN tbl_reviews r ON m.movie_id = r.movie_id
+        WHERE w.user_id = ?
+        GROUP BY m.movie_id
+        ORDER BY w.added_at DESC
+    ");
+    $stmt->bind_param("i", $user_id);
+    $stmt->execute();
+    return $stmt->get_result();
+}
+function addToWatchlist($user_id, $movie_id) {
+    global $db;
+    $stmt = $db->prepare("INSERT IGNORE INTO tbl_watchlist(user_id, movie_id) VALUES (?, ?)");
+    $stmt->bind_param("ii", $user_id, $movie_id);
+    return $stmt->execute();
+}
+function removeFromWatchlist($user_id, $movie_id) {
+    global $db;
+    $stmt = $db->prepare("DELETE FROM tbl_watchlist WHERE user_id = ? AND movie_id = ?");
+    $stmt->bind_param("ii", $user_id, $movie_id);
+    return $stmt->execute();
+}
+
+
 ?>

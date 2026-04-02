@@ -64,7 +64,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
     }
 }
-
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_watchlist'])) {
+    $movie_id = intval($_GET['movie_id']);
+    addToWatchlist($_SESSION['user_id'], $movie_id);
+    header("Location: .?page=user_site/my_watchlist");
+    exit;
+}
 ?>
 
 <div class="movie-detail-container">
@@ -107,7 +112,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 <!-- Action buttons -->
                 <div class="action-buttons">
                     <button class="btn watch-btn">▶ Watch Now</button>
-                    <button class="btn wishlist-btn">+ Wishlist</button>
+                    <form method="POST"
+                        action="?page=user_site/movie_detail&movie_id=<?php echo $movie_detail->movie_id ?>">
+                        <button class="btn wishlist-btn" type="submit" name="add_watchlist">
+                            + Wishlist
+                        </button>
+                    </form>
+
                 </div>
 
                 <!-- Additional info cards -->
@@ -143,107 +154,133 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     </div>
     <!-- REVIEWS SECTION -->
     <div class="container mt-5">
+        <div class="row">
+            <div class="col-6">
+                <h3 class="mb-4">Write a Review</h3>
 
-        <h3 class="mb-4">Write a Review</h3>
+                <!-- Review Form -->
+                <form action="./?page=user_site/movie_detail&movie_id=<?php echo $_GET['movie_id']; ?>" method="POST"
+                    class="mb-5 ">
 
-        <!-- Review Form -->
-        <form action="./?page=user_site/movie_detail&movie_id=<?php echo $_GET['movie_id']; ?>" method="POST"
-            class="mb-5 col-6">
+                    <div class="mb-3">
+                        <label class="form-label">Rating</label>
 
-            <div class="mb-3">
-                <label class="form-label">Rating</label>
+                        <div id="star-rating" style="font-size: 1.5rem; cursor: pointer;"
+                            class="form-control <?php echo empty($rating_err) ? '' : 'is-invalid'; ?>">
 
-                <div id="star-rating" style="font-size: 1.5rem; cursor: pointer;"
-                    class="form-control <?php echo empty($rating_err) ? '' : 'is-invalid'; ?>">
+                            <?php for ($i = 1; $i <= 5; $i++): ?>
+                                <i class="<?php echo ($i <= $selectedRating) ? 'fas fa-star text-warning' : 'far fa-star'; ?>"
+                                    data-value="<?php echo $i; ?>"></i>
+                            <?php endfor; ?>
 
-                    <?php for ($i = 1; $i <= 5; $i++): ?>
-                        <i class="<?php echo ($i <= $selectedRating) ? 'fas fa-star text-warning' : 'far fa-star'; ?>"
-                            data-value="<?php echo $i; ?>"></i>
-                    <?php endfor; ?>
+                        </div>
 
-                </div>
+                        <!-- Set hidden input value -->
+                        <input type="hidden" name="rating" id="rating-value" value="<?php echo $selectedRating; ?>"
+                            required>
 
-                <!-- Set hidden input value -->
-                <input type="hidden" name="rating" id="rating-value" value="<?php echo $selectedRating; ?>" required>
-
-                <div class="invalid-feedback"><?php echo $rating_err; ?></div>
-            </div>
-
-            <div class="mb-3">
-                <label for="review_text" class="form-label">Your Review</label>
-                <textarea id="review_text" name="review_text"
-                    class="form-control <?php echo empty($review_text_err) ? '' : 'is-invalid'; ?>" rows="5"
-                    placeholder="Write your review here..."
-                    required><?php echo $reviewedMovie == null ? '' : $reviewedMovie->review_text; ?></textarea>
-            </div>
-            <div class="invalid-feedback"><?php echo $review_text_err; ?></div>
-            <div class="d-flex justify-content-end">
-                <button type="submit" class="btn btn-primary">
-                    <?php echo $reviewedMovie == null ? 'Submit' : 'Edit'; ?>
-                </button>
-            </div>
-
-        </form>
-
-        <h3>Reviews</h3>
-
-        <?php
-        $movie_review = getMovieReviewById($movie_id);
-        $count = 0;
-        if ($movie_review !== null):
-            while ($review = $movie_review->fetch_object()):
-                ?>
-                <div class="col-6 review-box mb-3 p-3 border rounded bg-light">
-
-                    <!-- Username + Date -->
-                    <div class="d-flex justify-content-between">
-                        <strong>
-                            <?= $review->username ?>
-                        </strong>
-                        <small class="text-muted">
-                            <?= date('M d, Y', strtotime($review->created_at)) ?>
-                        </small>
+                        <div class="invalid-feedback"><?php echo $rating_err; ?></div>
                     </div>
 
-                    <!-- Stars + Number -->
-                    <div class="mt-1">
+                    <div class="mb-3">
+                        <label for="review_text" class="form-label">Your Review</label>
+                        <textarea id="review_text" name="review_text"
+                            class="form-control <?php echo empty($review_text_err) ? '' : 'is-invalid'; ?>" rows="5"
+                            placeholder="Write your review here..."
+                            required><?php echo $reviewedMovie == null ? '' : $reviewedMovie->review_text; ?></textarea>
+                    </div>
+                    <div class="invalid-feedback"><?php echo $review_text_err; ?></div>
+                    <div class="d-flex justify-content-end">
+                        <button type="submit" class="btn btn-primary">
+                            <?php echo $reviewedMovie == null ? 'Submit' : 'Edit'; ?>
+                        </button>
+                    </div>
+
+                </form>
+
+                <h3>Reviews</h3>
+
+                <?php
+                $movie_review = getMovieReviewById($movie_id);
+                $count = 0;
+                if ($movie_review !== null):
+                    while ($review = $movie_review->fetch_object()):
+                        ?>
+                        <div class="review-box mb-3 p-3 border rounded bg-light">
+
+                            <!-- Username + Date -->
+                            <div class="d-flex justify-content-between">
+                                <strong>
+                                    <?= $review->username ?>
+                                </strong>
+                                <small class="text-muted">
+                                    <?= date('M d, Y', strtotime($review->created_at)) ?>
+                                </small>
+                            </div>
+
+                            <!-- Stars + Number -->
+                            <div class="mt-1">
+                                <?php
+                                for ($i = 1; $i <= 5; $i++) {
+                                    echo $i <= $review->rating
+                                        ? '<i class="fas fa-star text-warning"></i>'
+                                        : '<i class="far fa-star text-warning"></i>';
+                                }
+                                ?>
+                                <span class="ms-2 text-muted">
+                                    <?= number_format($review->rating, 1) ?> / 5
+                                </span>
+                            </div>
+
+                            <!-- Review Text -->
+                            <p class="mt-2 mb-0">
+                                <?= $review->review_text ?>
+                            </p>
+
+                        </div>
                         <?php
-                        for ($i = 1; $i <= 5; $i++) {
-                            echo $i <= $review->rating
-                                ? '<i class="fas fa-star text-warning"></i>'
-                                : '<i class="far fa-star text-warning"></i>';
+                        $count++;
+                    endwhile;
+                else:
+                    ?>
+                    <!-- No Reviews -->
+                    <div class="text-center p-4 mb-5 border rounded bg-light">
+                        <i class="far fa-comment-dots fa-2x text-muted mb-2"></i>
+                        <?php if ($count == 0 && loggedInUser() && $reviewedMovie !== null) {
+                            echo '<small class="text-muted">You are the first person to review this movie 🎬</small>';
+                        } else {
+                            echo '<p class="mb-1 text-muted">No reviews yet</p>
+                            <small class="text-muted">Be the first to review this movie 🎬</small>';
                         }
                         ?>
-                        <span class="ms-2 text-muted">
-                            <?= number_format($review->rating, 1) ?> / 5
-                        </span>
                     </div>
-
-                    <!-- Review Text -->
-                    <p class="mt-2 mb-0">
-                        <?= $review->review_text ?>
-                    </p>
-
-                </div>
-                <?php
-                $count++;
-            endwhile;
-        else:
-            ?>
-            <!-- No Reviews -->
-            <div class="col-6 text-center p-4 mb-5 border rounded bg-light">
-                <i class="far fa-comment-dots fa-2x text-muted mb-2"></i>
-                <?php if ($count == 0 && loggedInUser() && $reviewedMovie !== null) {
-                    echo '<small class="text-muted">You are the first person to review this movie 🎬</small>';
-                } else {
-                    echo '<p class="mb-1 text-muted">No reviews yet</p>
-                            <small class="text-muted">Be the first to review this movie 🎬</small>';
-                }
-                ?>
+                <?php endif; ?>
             </div>
-        <?php endif; ?>
-    </div>
+            <div class="col-6">
+                <div class="similar-movies-section">
+                    <h3>More Like This</h3>
+                    <div class="similar-movies-vertical mt-4">
+                        <?php
+                        $similar_movies = getMoviesByCurrentMovieGenres($_GET['movie_id']);
+                        if ($similar_movies && $similar_movies->num_rows > 0):
+                            while ($movie = $similar_movies->fetch_object()): ?>
+                                <div class="similar-movie-card">
+                                    <a href="./?page=user_site/movie_detail&movie_id=<?= $movie->movie_id ?>">
+                                        <img src="<?= $movie->poster ?>" alt="<?= htmlspecialchars($movie->title) ?>">
+                                    </a>
+                                    <p class="movie-title"><?= htmlspecialchars($movie->title) ?></p>
+                                    <div class="movie-rating">⭐ <?= number_format($movie->avg_rating, 1) ?></div>
+                                </div>
+                            <?php endwhile;
+                        else: ?>
+                            <p class="no-similar">No similar movies found. Check out latest movies below!</p>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            </div>
+        </div>
 
+    </div>
 
 </div>
 
