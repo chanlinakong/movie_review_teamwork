@@ -14,7 +14,7 @@ $reviewCount = $reviews ? $reviews->num_rows : 0;
     <div class="row mb-4">
         <div class="col">
             <h2 class="fw-bold text-white">CineVerse Admin Dashboard</h2>
-            <p class="text-white">Welcome back! Logged in as User ID: <?= $_SESSION['user_id'] ?></p>
+            <p class="text-white">Welcome back! Admin:  <?= loggedInUser()->username ?></p>
         </div>
     </div>
 

@@ -159,7 +159,7 @@ if (isset($_POST['deletePhoto'])) {
 
                     <p class="text-muted small">Click image to change</p>
 
-                    <div class="d-flex justify-content-center gap-2 mt-3">
+                    <div class="d-flex justify-content-center gap-2 mt-3 blue-btn">
                         <button name="deletePhoto" type="submit" class="btn btn-outline-danger rounded-3">
                             Delete
                         </button>

@@ -129,7 +129,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
       </div>
 
       <!-- Submit -->
-      <div class="d-grid">
+      <div class="d-grid blue-btn">
         <button type="submit" class="btn btn-primary rounded-3">
           Register
         </button>
@@ -138,7 +138,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     </form>
 
     <!-- Footer -->
-    <div class="text-center mt-4">
+    <div class="text-center mt-4 small-text">
       <small>
         Already have an account?
         <a href="?page=login" class="login-link text-decoration-none">Login</a>

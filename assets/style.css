@@ -478,9 +478,9 @@
     margin-bottom: 20px;
 }
 
-.btn-primary {
-    background: #0d6efd;
-    color: #fff;
+.blue-btn .btn-primary {
+    background: #0d6efd !important;
+    color: #fff !important;
     padding: 10px 20px;
     border-radius: 8px;
     text-decoration: none;
@@ -488,9 +488,13 @@
    
 }
 
-.btn-primary:hover {
-   background-color: #0b5ed7; 
-    transition: background-color 0.25s ease;
+.blue-btn .btn-primary:hover {
+   background-color: #0b5ed7 !important; 
+    transition: background-color 0.25s ease !important;
+}
+
+.small-text small{
+    color: rgb(206, 206, 206) !important;
 }
 
 /* ===== Responsive ===== */
@@ -1059,7 +1063,7 @@ body, .movies-page, .movie-detail-bg {
 }
 /* Login Form */
 body .container .login-card, body .container .register-card, body .container .profile-card{
-    background: #565657 !important;
+    background: #2e2e2e !important;
     padding: 20px !important;
 }
 

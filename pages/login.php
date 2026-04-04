@@ -75,7 +75,7 @@
         <a href="#" class="small text-decoration-none">Forgot password?</a>
       </div>
 
-      <div class="d-grid">
+      <div class="d-grid blue-btn">
         <button type="submit" class="btn btn-primary rounded-3">
           Login
         </button>
@@ -83,7 +83,7 @@
 
     </form>
 
-    <div class="text-center mt-4">
+    <div class="text-center mt-4 small-text">
       <small>
         Don't have an account? <a href="./?page=register" class="signup-link text-decoration-none">Sign up</a>
       </small>

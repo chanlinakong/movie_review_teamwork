@@ -14,10 +14,10 @@
 
         <?php if ($isAdmin) { ?>
         
-          <li class="nav-item"><a class="nav-link" href="<?= $bashUrl ?>?page=admin_site/dashboard">Dashboard</a></li>
-          <li class="nav-item"><a class="nav-link" href="<?= $bashUrl ?>?page=admin_site/list">Movie</a></li>
-          <li class="nav-item"><a class="nav-link" href="<?= $bashUrl ?>?page=user/list">User</a></li>
-          <li class="nav-item"><a class="nav-link" href="<?= $bashUrl ?>?page=admin_site/review_list">Review</a></li>
+          <li class="nav-item"><a class="nav-link <?= ($currentPage == 'admin_site/dashboard') ? 'active' : '' ?>" href="<?= $bashUrl ?>?page=admin_site/dashboard">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link <?= ($currentPage == 'admin_site/list') ? 'active' : '' ?>" href="<?= $bashUrl ?>?page=admin_site/list">Movie</a></li>
+          <li class="nav-item"><a class="nav-link <?= ($currentPage == 'user/list') ? 'active' : '' ?>" href="<?= $bashUrl ?>?page=user/list">User</a></li>
+          <li class="nav-item"><a class="nav-link <?= ($currentPage == 'admin_site/review_list') ? 'active' : '' ?>" href="<?= $bashUrl ?>?page=admin_site/review_list">Review</a></li>
         <?php } ?>
 
         <?php if (!$isAdmin) { ?>
