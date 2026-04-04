@@ -16,11 +16,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $desc = trim($_POST['desc']);
     $language_id = $_POST['languageInput'] ?? '';
     $newLangName = trim($_POST['new_language'] ?? '');
+    $selected_genres = $_POST['genres'] ?? [];
 
     // Validation
     if (empty($title)) $titleErr = "Title is required";
     if (empty($date)) $dateErr = "Date is required";
-    
+
     // IMAGE UPLOAD LOGIC
     if (!empty($_FILES['posterUpload']['name'])) {
         // Use the function from movie.func.init.php
@@ -30,6 +31,19 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
     } else {
         $posterErr = "Please select an image file.";
+    }
+    if (empty($titleErr) && empty($dateErr) && empty($posterErr) && !empty($language_id)) {
+        // Capture the new movie ID after insertion
+        $new_movie_id = addMovie($title, $date, $duration, $desc, $poster_path, $language_id);
+
+        if ($new_movie_id) {
+            // NEW: Sync genres to the junction table
+            setMovieGenres($new_movie_id, $selected_genres);
+
+            $_SESSION['movie_success'] = true;
+            header("Location: ./?page=admin_site/create");
+            exit;
+        }
     }
 
     // Language logic
@@ -41,7 +55,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         if (addMovie($title, $date, $duration, $desc, $poster_path, $language_id)) {
             // SET SESSION AND REDIRECT TO SELF
             $_SESSION['movie_success'] = true;
-            header("Location: ./?page=admin_site/create"); 
+            header("Location: ./?page=admin_site/create");
             exit;
         }
     }
@@ -118,7 +132,23 @@ $languages = getLanguages();
         <textarea name="desc" class="form-control <?= $descErr ? 'is-invalid' : '' ?>"><?= $desc ?></textarea>
         <div class="invalid-feedback"><?= $descErr ?></div>
     </div>
-
+    <div class="mb-3">
+        <label class="form-label">Genres</label>
+        <div class="d-flex flex-wrap gap-3 p-3 rounded genre-container">
+            <?php
+            $all_genres = getGenres();
+            while ($g = $all_genres->fetch_object()):
+            ?>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="genres[]"
+                        value="<?= $g->genre_id ?>" id="genre_<?= $g->genre_id ?>">
+                    <label class="form-check-label" for="genre_<?= $g->genre_id ?>">
+                        <?= $g->genre_title ?>
+                    </label>
+                </div>
+            <?php endwhile; ?>
+        </div>
+    </div>
     <div class="mb-3">
         <label class="form-label">Language</label>
         <div class="input-group">

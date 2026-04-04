@@ -565,4 +565,25 @@ function addNewLanguage($title) {
     $db->query("INSERT INTO tbl_languages (language_title) VALUES ('$title')");
     return $db->insert_id; // Returns the new ID for the movie update
 }
+
+function getMovieGenreIds($movie_id) {
+    global $db;
+    $result = $db->query("SELECT genre_id FROM tbl_movies_genres WHERE movie_id = " . (int)$movie_id);
+    $ids = [];
+    while($row = $result->fetch_assoc()) { $ids[] = $row['genre_id']; }
+    return $ids;
+}
+
+function setMovieGenres($movie_id, $genre_ids = []) {
+    global $db;
+    $movie_id = (int)$movie_id;
+    $db->query("DELETE FROM tbl_movies_genres WHERE movie_id = $movie_id");
+    if (!empty($genre_ids)) {
+        foreach ($genre_ids as $g_id) {
+            $g_id = (int)$g_id;
+            $db->query("INSERT INTO tbl_movies_genres (movie_id, genre_id) VALUES ($movie_id, $g_id)");
+        }
+    }
+}
 ?>
+

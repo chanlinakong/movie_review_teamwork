@@ -1108,7 +1108,7 @@ div.card.dashboard-card-white {
     box-shadow: 0 4px 15px rgba(0,0,0,0.5) !important;
 }
 
- /* FORCE CONTENT INSIDE BOXES TO #DAD0D0 (SILVER/OFF-WHITE) */
+ /* 3. FORCE CONTENT INSIDE BOXES TO #DAD0D0 (SILVER/OFF-WHITE) */
 .card-box h6, 
 .card-box h2,
 .card-box *, 
@@ -1122,6 +1122,7 @@ code {
     background-color: transparent !important;
     opacity: 1 !important;
     border: none !important;
+    -webkit-text-fill-color: #DAD0D0 !important; 
     -webkit-text-fill-color: #DAD0D0 !important; 
 }
 
@@ -1276,6 +1277,33 @@ textarea:focus {
     color: #71dd9b !important;
     border: 1px solid #1e5a34 !important;
 }
+/* The main box holding the checkboxes */
+.genre-container {
+    background-color: #1a1a1a !important; 
+    border: 1px solid #690D0B !important; /* That deep red you're using */
+}
+
+/* Make sure the genre names are readable */
+.genre-container .form-check-label {
+    color: #DAD0D0 !important;
+    font-weight: normal !important;
+    cursor: pointer;
+}
+
+/* Style the actual checkbox square */
+.genre-container .form-check-input {
+    background-color: #2b2b2b;
+    border-color: #690D0B;
+}
+
+/* Change color when a genre is checked */
+.genre-container .form-check-input:checked {
+    background-color: #8b0000 !important;
+    border-color: #ff0000 !important;
+}
+/* ==========================================================
+   BUTTON ALIGNMENT & "ADD NEW" STYLING
+   ========================================================== */
 
 /* Make Edit and Delete buttons the same size */
 .table .btn-sm {
@@ -1445,6 +1473,14 @@ body {
     background-color: #690D0B !important;
     border: none !important;
 }
+/* Keep this one */
+.form-control, .form-select, textarea {
+    background-color: #1a1a1a !important;
+    border: 1px solid #690D0B !important; /* Deep Red */
+    color: #DAD0D0 !important;
+}
+
+/* Remove or comment out the one using border: 1px solid #444 */
 
  .review-card, .review-item, .my-review-card {
     display: flex !important;
