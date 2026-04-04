@@ -35,9 +35,41 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
   if (empty($usernameErr) && empty($nameErr) && empty($pwdErr)) {
     if (registerUser($name, $username, $pwd)) {
-      echo '<div class="alert alert-success" role="alert">Registered Successfully! <a href="./?page=login">Login</a></div>';
+      // echo '<div class="alert alert-success" role="alert">Registered Successfully! <a href="./?page=login">Login</a></div>';
+      echo '
+        <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            Swal.fire({
+                title: "Registered Successfully",
+                text: "Do you want to log in now?",
+                icon: "success",
+                showCancelButton: true,
+                confirmButtonColor: "#3085d6",
+                cancelButtonColor: "#d33",
+                confirmButtonText: "Yes, log me in",
+                cancelButtonText: "Later"
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = "./?page=login";
+                }
+            });
+        });
+        </script>
+        ';
     } else {
-      echo '<div class="alert alert-danger" role="alert"> Try Again! </div>';
+      echo '
+        <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            Swal.fire({
+                title: "Registration Failed",
+                text: "Something went wrong. Please try again.",
+                icon: "error",
+                confirmButtonColor: "#d33",
+                confirmButtonText: "OK"
+            });
+        });
+        </script>
+      ';
     }
   }
 }

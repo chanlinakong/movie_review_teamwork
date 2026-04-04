@@ -31,21 +31,16 @@
             <div style="position: relative; height: 50vh; width: 80vw;">
                 <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center;">
 
-                    <!-- Icon -->
                     <div class="mb-3">
                         <i class="bi bi-film" style="font-size: 3rem; color: #adb5bd;"></i>
                     </div>
 
-                    <!-- Heading -->
                     <h4 class="fw-bold">Your Watchlist is Empty</h4>
 
-                    <!-- Message -->
                     <p class="text-muted mb-4">
                         Start adding movies you love and build your personal collection 🎬
-                    </p>
 
-                    <!-- Button -->
-                    <a href="?page=user_site/movies" class="btn btn-primary px-4 py-2 rounded-3">
+                    <a href="?page=user_site/movies" class="btn btn-primary px-4 py-2 rounded-3 mt-3">
                         Browse Movies
                     </a>
 

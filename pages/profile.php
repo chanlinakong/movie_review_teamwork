@@ -30,10 +30,35 @@ if (isset($_POST['oldPasswordInput'], $_POST['newPasswordInput'], $_POST['confir
 
     if (empty($newPasswordErr) && empty($oldPasswordErr) && empty($confirmPasswordErr)) {
         if (updatePasswd($oldPassword, $newPassword)) {
-            echo '<div class="alert alert-success" role="alert">Password Changed Successfully!</div>';
             $oldPassword = '';
+            echo '
+                    <script>
+                    document.addEventListener("DOMContentLoaded", function() {
+                        Swal.fire({
+                            title: "Update Successful",
+                            text: "Your password has been changed!",
+                            icon: "success",
+                            confirmButtonColor: "#3085d6",
+                            confirmButtonText: "OK"
+                        });
+                    });
+                    </script>
+                ';
+
         } else {
-            echo '<div class="alert alert-danger" role="alert">Cannot Change Password!</div>';
+            echo '
+                    <script>
+                    document.addEventListener("DOMContentLoaded", function() {
+                        Swal.fire({
+                            title: "Update Failed",
+                            text: "Something went wrong. Please try again.",
+                            icon: "error",
+                            confirmButtonColor: "#d33",
+                            confirmButtonText: "OK"
+                        });
+                    });
+                    </script>
+                ';
         }
     }
 }
@@ -41,19 +66,49 @@ if (isset($_POST['oldPasswordInput'], $_POST['newPasswordInput'], $_POST['confir
 if (isset($_POST['uploadPhoto']) && isset($_FILES['photo'])) {
     $photo = $_FILES['photo'];
     if (empty($photo['name'])) {
-        echo '<div class="alert alert-danger" role="alert">
-                Please select a photo to upload. 
-            </div>';
+        echo '
+            <script>
+            document.addEventListener("DOMContentLoaded", function() {
+                Swal.fire({
+                    title: "Upload Failed",
+                    text: "Please select a photo to upload.",
+                    icon: "error",
+                    timer: 2000,
+                    showConfirmButton: false
+                });
+            });
+            </script>
+            ';
     } else {
         try {
             if (changeProfileImage($photo)) {
-                echo '<div class="alert alert-success" role="alert">
-                    Profile image changed successfully.
-                </div>';
+                echo '
+                    <script>
+                    document.addEventListener("DOMContentLoaded", function() {
+                        Swal.fire({
+                            title: "Upload Successful",
+                            text: "Your profile picture has been updated!",
+                            icon: "success",
+                            confirmButtonColor: "#3085d6",
+                            confirmButtonText: "OK"
+                        });
+                    });
+                    </script>
+                    ';
             } else {
-                echo '<div class="alert alert-danger" role="alert">
-                    Failed to change profile image.
-                </div>';
+                echo '
+                    <script>
+                    document.addEventListener("DOMContentLoaded", function() {
+                        Swal.fire({
+                            title: "Uploading Profile Failed",
+                            text: "Something went wrong. Please try again.",
+                            icon: "error",
+                            confirmButtonColor: "#d33",
+                            confirmButtonText: "OK"
+                        });
+                    });
+                    </script>
+                ';
             }
         } catch (Exception $e) {
             echo '<div class="alert alert-danger" role="alert">
@@ -65,12 +120,20 @@ if (isset($_POST['uploadPhoto']) && isset($_FILES['photo'])) {
 
 if (isset($_POST['deletePhoto'])) {
     if (!deleteProfileImage()) {
-        echo '<div class="alert alert-danger" role="alert">
-            Could not Delete the Profile Picture!
-        </div>';
+        echo '
+            <script>
+            document.addEventListener("DOMContentLoaded", function() {
+                Swal.fire({
+                    title: "Deleting Profile Failed",
+                    text: "Something went wrong. Please try again.",
+                    icon: "error",
+                    confirmButtonColor: "#d33",
+                    confirmButtonText: "OK"
+                });
+            });
+            </script>
+        ';
     }
-
-
 }
 
 ?>
@@ -84,7 +147,7 @@ if (isset($_POST['deletePhoto'])) {
 
                 <h5 class="fw-bold mb-3">Profile Picture</h5>
 
-                <form method="post" action="./?page=profile" enctype="multipart/form-data">
+                <form method="post" action="./?page=profile" enctype="multipart/form-data" id="profilePhotoForm">
 
                     <input name="photo" type="file" id="profileUpload" hidden>
 
@@ -154,3 +217,33 @@ if (isset($_POST['deletePhoto'])) {
 
     </div>
 </div>
+
+<script>
+    document.getElementById("profilePhotoForm").addEventListener("submit", function (e) {
+        const clickedButton = document.activeElement;
+        if (clickedButton.name === "deletePhoto") {
+            e.preventDefault();
+            Swal.fire({
+                title: "Are you sure?",
+                text: "Do you really want to delete your profile photo?",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#d33",
+                cancelButtonColor: "#3085d6",
+                confirmButtonText: "Yes, delete it",
+                cancelButtonText: "Cancel"
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    let form = document.getElementById("profilePhotoForm");
+                    let input = document.createElement("input");
+                    input.type = "hidden";
+                    input.name = "deletePhoto";
+                    input.value = "1";
+                    form.appendChild(input);
+
+                    this.submit();
+                }
+            });
+        }
+    });
+</script>

@@ -988,15 +988,6 @@
     transform: scale(1.02);
 }
 
-/* Empty State */
-.no-watchlist {
-    text-align: center;
-    color: #aaa;
-    font-style: italic;
-    padding: 60px 0;
-    font-size: 1.1rem;
-}
-
 /* Scroll (optional if many items)*/
 .watchlist-grid {
     max-height: 80vh;
