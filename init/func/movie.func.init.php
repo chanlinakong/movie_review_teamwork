@@ -274,7 +274,6 @@ function getMovies($genre_id = null, $sort = 'latest', $search = '')
         $types .= "s";
     }
 
-    // 🎯 Genre filter
     if ($genre_id && $genre_id != 'all') {
         $sql .= " AND m.movie_id IN (
             SELECT movie_id FROM tbl_movies_genres WHERE genre_id = ?
@@ -285,7 +284,6 @@ function getMovies($genre_id = null, $sort = 'latest', $search = '')
 
     $sql .= " GROUP BY m.movie_id ";
 
-    // ⭐ Sorting
     switch ($sort) {
         case 'rating':
             $sql .= " ORDER BY avg_rating DESC ";
