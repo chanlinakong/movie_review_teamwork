@@ -14,6 +14,7 @@ $duration = $targetMovie->duration;
 $desc = $targetMovie->description;
 $poster = $targetMovie->poster; // This is the current path in DB
 $lang = $targetMovie->language_id;
+$current_genres = getMovieGenreIds($id);
 
 $titleErr = $dateErr = $durationErr = $descErr = $posterErr = $langErr = '';
 
@@ -24,6 +25,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $desc = trim($_POST['desc']);
     $lang = $_POST['lang'];
     $newLangName = trim($_POST['new_language'] ?? '');
+    $selected_genres = $_POST['genres'] ?? [];
 
     // VALIDATION
     if (empty($title)) $titleErr = "Please input title!";
@@ -50,6 +52,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 
     if (empty($lang)) $langErr = "Please select a language!";
+
+    if (updateMovie($id, $title, $date, $duration, $desc, $poster, $lang)) {
+        setMovieGenres($id, $selected_genres);
+    }
 
     if (empty($titleErr) && empty($dateErr) && empty($durationErr) && empty($descErr) && empty($posterErr) && empty($langErr)) {
         try {
@@ -109,7 +115,25 @@ $languages = getLanguages();
         <textarea name="desc" rows="4" class="form-control <?= $descErr ? 'is-invalid' : '' ?>"><?= $desc ?></textarea>
         <div class="invalid-feedback"><?= $descErr ?></div>
     </div>
-
+    <div class="mb-3">
+    <label class="form-label">Genres</label>
+    <div class="d-flex flex-wrap gap-3 p-3 rounded genre-container">
+        <?php 
+        $all_genres = getGenres(); 
+        while($g = $all_genres->fetch_object()): 
+        ?>
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="genres[]" 
+                       value="<?= $g->genre_id ?>" id="genre_<?= $g->genre_id ?>"
+                       <?= in_array($g->genre_id, $current_genres) ? 'checked' : '' ?>>
+                
+                <label class="form-check-label" for="genre_<?= $g->genre_id ?>">
+                    <?= $g->genre_title ?>
+                </label>
+            </div>
+        <?php endwhile; ?>
+    </div>
+</div>        
     <style>
         .placeholder-gray { color: #6c757d !important; }
         .input-group > .form-select, .input-group > .form-control, .input-group > .btn { height: 40px; }
