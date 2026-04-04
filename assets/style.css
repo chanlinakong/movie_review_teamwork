@@ -782,3 +782,369 @@
   }
 
 }
+
+/* ==========================================================
+   CINEVERSE RED & BLACK THEME OVERRIDE
+   ========================================================== */
+
+/* 1. FORCE DARK BACKGROUND FOR THE WHOLE APP */
+body, .movies-page, .movie-detail-bg {
+    background-color: #0a0a0a !important;
+    color: #ffffff !important;
+}
+
+/* 2. THE 5 DASHBOARD BOXES: FORCE RED BACKGROUND */
+/* We target every possible class used in your dashboard.php */
+.card-box, 
+.dashboard-card-white,
+.bg-total-movies, 
+.bg-total-users, 
+.bg-total-reviews,
+div.card.card-box,
+div.card.dashboard-card-white {
+    background-color:#690D0B !important;
+    background: #690D0B !important;
+    border: none !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5) !important;
+}
+
+ /* 3. FORCE CONTENT INSIDE BOXES TO #DAD0D0 (SILVER/OFF-WHITE) */
+.card-box h6, 
+.card-box h2,
+.card-box *, 
+.dashboard-card-white *,
+.card-header,
+.list-group-item,
+.badge-connected,
+.text-muted,
+code {
+    color: #DAD0D0 !important;
+    background-color: transparent !important;
+    opacity: 1 !important;
+    border: none !important;
+    -webkit-text-fill-color: #DAD0D0 !important; /* Forces color on some mobile browsers */
+}
+
+/* 4. QUICK ACTIONS HOVER EFFECT */
+.list-group-item-action:hover {
+    background-color: rgba(255, 255, 255, 0.1) !important; /* Light glow instead of dark */
+    color: #ffffff !important; /* Pop to pure white on hover */
+    font-weight: bold;
+}
+
+/* 5. OVERRIDE BOOTSTRAP WHITE FOR DASHBOARD TITLES */
+h2.fw-bold.text-white, 
+p.text-white,
+.container h2, 
+.container p {
+    color: #DAD0D0 !important;
+    -webkit-text-fill-color: #DAD0D0 !important;
+}
+/* ==========================================================
+   ADMIN SITE: TABLES & FORMS RED THEME
+   ========================================================== */
+/* Target the table and all its cells */
+.table, 
+.table td, 
+.table th, 
+.table tbody, 
+.table tr {
+    background-color: #1a1a1a !important;
+    color: #DAD0D0 !important;
+    border-color: #333 !important;
+}
+
+/* Force the wrapper container to be dark */
+.table-responsive, 
+.shadow-sm.border {
+    background-color: #1a1a1a !important;
+    border: 1px solid #333 !important;
+}
+
+/* Fix for the "User" badge inside the table */
+.badge.bg-light.text-dark.border {
+    background-color: #333 !important;
+    color: #DAD0D0 !important;
+    border: 1px solid #690D0B !important;
+}
+.table-hover tbody tr:hover {
+    background-color: #252525 !important;
+    color: #ffffff !important;
+}
+
+.table thead.table-dark th {
+    background-color: #4a0a09 !important; /* Slightly lighter red for headers */
+    border-bottom: 2px solid #690D0B !important;
+    color: #ffffff !important;
+}
+
+/* 2. FORM & INPUT THEME (Create & Update) */
+.form-control, .form-select, textarea {
+    background-color: #1a1a1a !important;
+    border: 1px solid #690D0B !important;
+    color: #DAD0D0 !important;
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: #252525 !important;
+    border-color: #8b0000 !important;
+    box-shadow: 0 0 0 0.25rem rgba(105, 13, 11, 0.25) !important;
+    color: #ffffff !important;
+}
+
+label {
+    color: #DAD0D0 !important;
+    font-weight: bold;
+}
+
+/* 3. CARDS & CONTAINERS */
+.bg-white.border {
+    background-color: #1a1a1a !important;
+    border: 1px solid #333 !important;
+}
+
+h3 {
+    color: #DAD0D0 !important;
+    border-left: 5px solid #690D0B;
+    padding-left: 15px;
+}
+
+/* 4. BUTTONS - Custom Red */
+.btn-primary {
+    background-color: #690D0B !important;
+    border-color: #690D0B !important;
+}
+
+.btn-primary:hover {
+    background-color: #8b0000 !important;
+}
+
+/* 5. FIX FOR TEXT-MUTED ON DARK BG */
+.text-muted {
+    color: #888 !important;
+}
+/* ==========================================================
+   CREATE & UPDATE PAGES: DARK FORM THEME
+   ========================================================== */
+
+/* 1. Target the Form Container */
+form.col-md-10.col-lg-6 {
+    background-color: #121212 !important;
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid #333;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* 2. Style Labels and Titles */
+form label, 
+form h3 {
+    color: #DAD0D0 !important;
+    font-weight: bold !important;
+}
+
+/* 3. Dark Inputs, Textarea, and Selects */
+.form-control, 
+.form-select, 
+textarea {
+    background-color: #1a1a1a !important;
+    border: 1px solid #690D0B !important; /* Deep Red Border */
+    color: #DAD0D0 !important;
+}
+
+/* 4. Input Focus Effect */
+.form-control:focus, 
+.form-select:focus, 
+textarea:focus {
+    background-color: #222 !important;
+    border-color: #8b0000 !important;
+    box-shadow: 0 0 8px rgba(139, 0, 0, 0.4) !important;
+    color: #ffffff !important;
+}
+
+/* 5. Poster Preview Styling */
+#posterPreview {
+    border: 3px solid #690D0B !important;
+    background-color: #1a1a1a !important;
+    transition: transform 0.2s;
+}
+
+#posterPreview:hover {
+    transform: scale(1.02);
+    border-color: #8b0000 !important;
+}
+
+/* 6. Success/Error Message Tweak */
+.alert-success {
+    background-color: #0f2d1a !important;
+    color: #71dd9b !important;
+    border: 1px solid #1e5a34 !important;
+}
+/* ==========================================================
+   BUTTON ALIGNMENT & "ADD NEW" STYLING
+   ========================================================== */
+
+/* 1. Make Edit and Delete buttons the same size */
+.table .btn-sm {
+    width: 80px !important; /* Forces both buttons to be exactly 80px wide */
+    text-align: center;
+    margin-right: 5px;
+}
+
+/* 2. Style "Add New" to match the "Account" navbar button */
+/* Based on your teammate's navbar style */
+.btn-success, 
+a.btn-success[style*="border-radius: 50px;"] {
+    background-color: transparent !important;
+    color: #ff4d4d !important; /* Matching the red tone of CineVerse logo */
+    border: 2px solid #690D0B !important;
+    border-radius: 50px !important;
+    font-weight: bold !important;
+    transition: all 0.3s ease;
+}
+
+.btn-success:hover,
+a.btn-success[style*="border-radius: 50px;"]:hover {
+    background-color: #690D0B !important;
+    color: #ffffff !important;
+    border-color: #690D0B !important;
+}
+
+/* 3. Fix Table Text Color for Movie Titles */
+.table td strong, 
+.table td .fw-bold {
+    color: #DAD0D0 !important;
+}
+/* Force text to center of buttons */
+.btn-sm {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    height: 32px; /* Fixed height for consistency */
+    padding: 0 12px !important;
+    line-height: 1 !important;
+}
+/* User List: Center the 'Action' header and the button pair */
+.table th:nth-child(4), 
+.table td:nth-child(4) {
+    text-align: center !important;
+    vertical-align: middle !important;
+    padding-right: 0 !important; /* Resets previous padding to allow true centering */
+}
+
+/* Ensure buttons have equal width and are centered inside the cell */
+.table td:nth-child(4) .btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-width: 80px; /* Keeps Edit and Delete the same size */
+    margin: 0 4px;   /* Adds a small gap between the two buttons */
+    height: 35px;    /* Keeps them vertically consistent */
+}
+/* --- UNIVERSAL MOVIE CARD (Home & Movies Page) --- */
+.movie-card, .movie-card-movies {
+    background-color: #1a1a1a !important; 
+    border: 1px solid #690D0B !important; 
+    border-radius: 12px !important;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    margin-bottom: 20px;
+}
+
+/* Kills the Bootstrap internal "shadow/double layer" globally */
+.movie-card .card, .movie-card-movies .card, .card.border-0 {
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Horizontal Scroll specific settings (Home Page only) */
+#popular_now_container .movie-card,
+#highest_rate_container .movie-card,
+#new_release_container .movie-card {
+    flex: 0 0 21rem;
+    width: 21rem; 
+    margin-right: 1rem;
+    flex-shrink: 0;
+}
+/* --- UNIVERSAL REVIEW CARD (Detail & My Reviews) --- */
+.review-card, .review-box, .review-item, .my-review-card {
+    background-color: #1a1a1a !important; /* Matches your theme */
+    border: 1px solid #690D0B !important;
+    border-radius: 15px !important;
+    padding: 20px !important;
+    margin-bottom: 25px !important;
+    display: flex !important; /* Forces poster and text side-by-side */
+    color: #ffffff !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+/* Fix text colors inside these cards */
+.review-card h5, .movie-title {
+    color: #ffffff !important;
+    font-weight: bold;
+}
+
+.review-card p, .review-card span, .review-text {
+    color: #DAD0D0 !important; /* Silver/Off-white */
+}
+/* --- GLOBAL OVERRIDES --- */
+
+body {
+
+    background-color: #000 !important;
+
+    color: #ffffff !important;
+
+}
+/* --- HOME & MOVIES GRID --- */
+.movie-card, .movie-card-movies, .card {
+    background-color: #1a1a1a !important;
+    border: 1px solid #690D0B !important;
+    border-radius: 10px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+.movie-card span,
+.movie-card p,
+.card-body span,
+.movie-info-movies span {
+    color: #DAD0D0 !important;
+    font-weight: 500;
+}
+.movie-title, h2, h3, h5, .movie-info-movies h5 {
+    color: #ffffff !important; /* Pure white for titles */
+}
+/* --- MOVIE DETAIL & MY REVIEWS --- */
+.review-box, .review-card, .meta-card {
+    background-color: #111 !important; /* Slightly darker than cards */
+    border: 1px solid #690D0B !important; /* Dark Red border */
+    color: #DAD0D0 !important;
+}
+.review-text, .description, .text-muted {
+    color: #b0b0b0 !important; /* Dimmed text for descriptions */
+}
+/* --- FORM ELEMENTS (Textarea & Search) --- */
+.form-control, .search-box, textarea {
+    background-color: #1a1a1a !important;
+    border: 1px solid #444 !important;
+    color: #fff !important;
+}
+.form-control:focus {
+    border-color: #690D0B !important;
+    background-color: #222 !important;
+}
+/* --- THE RED ACCENTS --- */
+.text-warning, .fa-star {
+    color: #FFD700 !important; /* Golden Color */
+    text-shadow: 0 0 8px rgba(255, 215, 0, 0.3); /* Adds a subtle "shine" */
+}
+.btn-primary, .genre-btn.active, .watch-btn {
+    background-color: #690D0B !important;
+    border: none !important;
+}

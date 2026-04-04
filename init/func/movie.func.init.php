@@ -222,6 +222,32 @@ function getMovieReviewByUserId($user_id)
 
     return null;
 }
+function getAdminReviews($sort = 'latest')
+{
+    global $db;
+    
+    switch ($sort) {
+        case 'movie':
+            $order_by = "m.title ASC, r.created_at DESC";
+            break;
+        case 'rating':
+            $order_by = "r.rating DESC, r.created_at DESC";
+            break;
+        case 'latest':
+        default:
+            $order_by = "r.created_at DESC";
+            break;
+    }
+    $sql = "SELECT r.review_id, r.rating, r.review_text, r.created_at, 
+                   m.title, m.poster, u.username 
+            FROM tbl_reviews r
+            JOIN tbl_movies m ON r.movie_id = m.movie_id
+            JOIN tbl_users u ON r.user_id = u.user_id
+            ORDER BY $order_by";
+    
+    return $db->query($sql);
+}
+
 function getMovies($genre_id = null, $sort = 'latest', $search = '')
 {
     global $db;
@@ -243,14 +269,14 @@ function getMovies($genre_id = null, $sort = 'latest', $search = '')
     $params = [];
     $types = "";
 
-    // 🔍 Search
+    // Search
     if (!empty($search)) {
         $sql .= " AND m.title LIKE ?";
         $params[] = "%$search%";
         $types .= "s";
     }
 
-    // 🎯 Genre filter
+    // Genre filter
     if ($genre_id && $genre_id != 'all') {
         $sql .= " AND m.movie_id IN (
             SELECT movie_id FROM tbl_movies_genres WHERE genre_id = ?
@@ -261,7 +287,7 @@ function getMovies($genre_id = null, $sort = 'latest', $search = '')
 
     $sql .= " GROUP BY m.movie_id ";
 
-    // ⭐ Sorting
+    // Sorting
     switch ($sort) {
         case 'rating':
             $sql .= " ORDER BY avg_rating DESC ";
@@ -300,5 +326,128 @@ function getUserReviewdMovie($movie_id, $user_id)
     }
 
     return null;
+}
+function getMovielist($sort = 'latest') {
+    global $db;
+    
+    // Logic to determine the ORDER BY clause
+    switch ($sort) {
+        case 'title':
+            $order_by = "title ASC";
+            break;
+        case 'latest':
+        default:
+            $order_by = "movie_id DESC"; // Higher ID usually means recently added
+            break;
+    }
+
+    $sql = "SELECT * FROM tbl_movies ORDER BY $order_by";
+    return $db->query($sql);
+}
+function getMovie($id) {
+    global $db;
+    $id = (int)$id;
+
+    $result = $db->query("SELECT * FROM tbl_movies WHERE movie_id = $id");
+
+    return $result->fetch_object();
+}
+function deleteMovie($id) {
+    global $db;
+    $id = (int)$id;
+
+    return $db->query("DELETE FROM tbl_movies WHERE movie_id = $id");
+}
+function addMovie($title, $date, $duration, $desc, $poster, $lang) {
+    global $db;
+
+    $title = $db->real_escape_string($title);
+    $date = $db->real_escape_string($date);
+    $duration = (int)$duration;
+    $desc = $db->real_escape_string($desc);
+    $poster = $db->real_escape_string($poster);
+    $lang = (int)$lang;
+
+    return $db->query("
+        INSERT INTO tbl_movies 
+        (title, release_date, duration, description, poster, language_id, view)
+        VALUES 
+        ('$title', '$date', $duration, '$desc', '$poster', $lang, 0)
+    ");
+}
+function uploadPoster($file) {
+    if (empty($file['name'])) {
+        return null;
+    }
+    $targetDir = "./assets/images/movie_images/";
+    
+    if (!is_dir($targetDir)) {
+        mkdir($targetDir, 0755, true); 
+    }
+
+    $filename = 'poster_' . time() . '.' . pathinfo($file['name'], PATHINFO_EXTENSION);
+    $targetFilePath = $targetDir . $filename;
+
+    if (move_uploaded_file($file['tmp_name'], $targetFilePath)) {
+        // Return the path starting from ./assets so the <img> tags can find it
+        return $targetFilePath; 
+    }
+
+    return null;
+}
+function updateMovie($id, $title, $date, $duration, $desc, $poster, $lang) {
+    global $db;
+
+    $id = (int)$id;
+    $title = $db->real_escape_string($title);
+    $date = $db->real_escape_string($date);
+    $duration = (int)$duration;
+    $desc = $db->real_escape_string($desc);
+    $poster = $db->real_escape_string($poster);
+    $lang = (int)$lang;
+
+    return $db->query("
+        UPDATE tbl_movies SET
+            title = '$title',
+            release_date = '$date',
+            duration = $duration,
+            description = '$desc',
+            poster = '$poster',
+            language_id = $lang
+        WHERE movie_id = $id
+    ");
+}
+function getLanguages() {
+    global $db;
+    return $db->query("SELECT * FROM tbl_languages");
+}
+// function addNewLanguage($title) {
+//     global $db;
+//     $title = $db->real_escape_string($title);
+    
+//     // Check if exists first
+//     $check = $db->query("SELECT language_id FROM tbl_languages WHERE language_title = '$title'");
+//     if ($check->num_rows > 0) {
+//         $row = $check->fetch_object();
+//         return $row->language_id;
+//     }
+
+//     // Insert new
+//     $db->query("INSERT INTO tbl_languages (language_title) VALUES ('$title')");
+//     return $db->insert_id;
+// }
+function addNewLanguage($title) {
+    global $db;
+    $title = $db->real_escape_string($title);
+    
+    // 1. Check if it already exists to avoid duplicates
+    $check = $db->query("SELECT language_id FROM tbl_languages WHERE language_title = '$title' LIMIT 1");
+    if ($check && $check->num_rows > 0) {
+        return $check->fetch_object()->language_id;
+    }
+
+    // 2. Insert new language
+    $db->query("INSERT INTO tbl_languages (language_title) VALUES ('$title')");
+    return $db->insert_id; // Returns the new ID for the movie update
 }
 ?>

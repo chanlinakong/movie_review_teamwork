@@ -44,6 +44,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 ?>
 
 <form class="col-md-10 col-lg-6 mx-auto" method="post" action="?page=register">
+      <div class="container mt-4"></div>
   <h3 class="mt-2">Register</h3>
   <div class="mb-3">
     <label for="usernameInput" class="form-label">Username</label>

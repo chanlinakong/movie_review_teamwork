@@ -1,4 +1,3 @@
-<h1>Update</h1>
 <?php
 
 $id = $_GET["id"];
@@ -54,7 +53,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 ?>
 <form class="col-md-10 col-lg-6 mx-auto" method="post" action="?page=user/update&id=<?php echo $id; ?>"
     enctype="multipart/form-data">
+    <div class="container mt-4">
     <h3 class="mt-2">Update User</h3>
+    </div>
     <div class="d-flex justify-content-center">
         <input name="photo" type="file" id="profileUpload" hidden>
         <label role="button" for="profileUpload">

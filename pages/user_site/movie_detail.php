@@ -193,7 +193,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         if ($movie_review !== null):
             while ($review = $movie_review->fetch_object()):
                 ?>
-                <div class="col-6 review-box mb-3 p-3 border rounded bg-light">
+                <div class="col-6 review-box mb-3 p-3 border rounded">
 
                     <!-- Username + Date -->
                     <div class="d-flex justify-content-between">
@@ -231,7 +231,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         else:
             ?>
             <!-- No Reviews -->
-            <div class="col-6 text-center p-4 mb-5 border rounded bg-light">
+            <div class="col-6 review-box mb-3 p-3 border rounded">
                 <i class="far fa-comment-dots fa-2x text-muted mb-2"></i>
                 <?php if ($count == 0 && loggedInUser() && $reviewedMovie !== null) {
                     echo '<small class="text-muted">You are the first person to review this movie 🎬</small>';
@@ -246,10 +246,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 
 </div>
-
-
-
-
 
 <script>
     // Get stars and hidden input

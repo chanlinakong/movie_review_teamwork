@@ -74,7 +74,7 @@ if(isset($_POST['deletePhoto'])){
 }
 
 ?>
-
+    <div class="container mt-4"></div>
 <div class="row">
     <div class="col-6">
         <div class="d-flex justify-content-center">

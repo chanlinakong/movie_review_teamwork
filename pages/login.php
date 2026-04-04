@@ -32,7 +32,9 @@
 ?>
 
 <form method="post" action="./?page=login" class="col-md-10 col-lg-6 mx-auto">
+  <div class="container mt-4">
   <h3>Login</h3>
+  </div>
   <div class="mb-3">
     <label for="username" class="form-label">Username</label>
     <input type="text" class="form-control <?php  echo empty($usernameErr) ? '' : 'is-invalid'; ?>" id="username" aria-describedby="fill in username" name="username" value="<?php echo $username; ?>">
