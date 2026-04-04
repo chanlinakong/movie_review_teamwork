@@ -60,7 +60,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if (empty($titleErr) && empty($dateErr) && empty($durationErr) && empty($descErr) && empty($posterErr) && empty($langErr)) {
         try {
             if (updateMovie($id, $title, $date, $duration, $desc, $poster, $lang)) {
-                echo '<div class="alert alert-success">Movie updated successfully!</div>';
+                echo '<div class="alert alert-success">
+                Movie updated successfully!
+                <a href="./?page=admin_site/list">Movie List</a>
+                </div>';
                 $targetMovie = getMovie($id); // Refresh data
             } else {
                 echo '<div class="alert alert-danger">Failed to update movie!</div>';

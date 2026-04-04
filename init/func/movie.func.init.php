@@ -379,7 +379,7 @@ function uploadPoster($file) {
     if (empty($file['name'])) {
         return null;
     }
-    $targetDir = "./assets/images/movie_images/";
+    $targetDir = "./assets/movie_images/";
     
     if (!is_dir($targetDir)) {
         mkdir($targetDir, 0755, true); 
