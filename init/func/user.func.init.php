@@ -15,16 +15,27 @@ function createUser($name, $username, $passwd, $photo)
     return false;
 }
 
-function getUsers()
+// function getUsers()
+// {
+//     global $db;
+//     $query = $db->prepare("SELECT * FROM tbl_users WHERE level<>'ADMIN'");
+//     $query->execute();
+//     $result = $query->get_result();
+//     if ($result->num_rows) {
+//         return $result;
+//     }
+//     return false;
+// }
+function getUsers($sort = 'newest')
 {
     global $db;
-    $query = $db->prepare("SELECT * FROM tbl_users WHERE level<>'ADMIN'");
-    $query->execute();
-    $result = $query->get_result();
-    if ($result->num_rows) {
-        return $result;
+    $orderBy = "user_id DESC"; // Default: Newest
+    if ($sort === 'name') {
+        $orderBy = "username ASC"; // A-Z
     }
-    return false;
+    $query = $db->prepare("SELECT * FROM tbl_users WHERE level <> 'ADMIN' ORDER BY $orderBy");
+    $query->execute();
+    return $query->get_result();
 }
 
 function readUser($id)
@@ -53,31 +64,58 @@ function deleteUser($id)
     return false;
 }
 
+// function updateUser($id, $name, $username, $passwd, $photo)
+// {
+//     global $db;
+//     $targetUser = readUser($id);
+//     if (empty(($passwd))) {
+//         $targetUser->passwd;
+//     }
+
+//     $image_path = null;
+//     if (!empty($photo['name'])) {
+//         $image_path = uploadImage($photo);
+//     }
+
+//     if ($image_path) {
+//         $query = $db->prepare('UPDATE tbl_users SET name=?, username=?, passwd=?, photo=? WHERE user_id=?');
+//         // $query->bind_param('ssss', $name, $username, $passwd, $image_path, $id);
+//         $query->bind_param("ssssi", $name, $username, $pwd, $photo_path, $id);
+//     } else {
+//         $query = $db->prepare('UPDATE tbl_users SET name=?, username=?, passwd=? WHERE user_id=?');
+//         $query->bind_param('ssss', $name, $username, $passwd, $id);
+//     }
+
+//     $query->execute();
+//     if ($db->affected_rows) {
+//         return true;
+//     }
+//     return false;
+// }
 function updateUser($id, $name, $username, $passwd, $photo)
 {
     global $db;
     $targetUser = readUser($id);
-    if (empty(($passwd))) {
-        $targetUser->passwd;
-    }
 
+    if (empty($passwd)) {
+        $passwd = $targetUser->passwd; 
+    }
     $image_path = null;
+    // Check if a new photo was uploaded in the $_FILES array
     if (!empty($photo['name'])) {
         $image_path = uploadImage($photo);
     }
-
     if ($image_path) {
         $query = $db->prepare('UPDATE tbl_users SET name=?, username=?, passwd=?, photo=? WHERE user_id=?');
-        $query->bind_param('ssss', $name, $username, $passwd, $image_path, $id);
+        // ssssi = 4 strings + 1 integer ID
+        $query->bind_param('ssssi', $name, $username, $passwd, $image_path, $id);
+
+        if ($targetUser->photo && file_exists($targetUser->photo)) {
+            unlink($targetUser->photo);
+        }
     } else {
         $query = $db->prepare('UPDATE tbl_users SET name=?, username=?, passwd=? WHERE user_id=?');
-        $query->bind_param('ssss', $name, $username, $passwd, $id);
+        $query->bind_param('sssi', $name, $username, $passwd, $id);
     }
-
-    $query->execute();
-    if ($db->affected_rows) {
-        return true;
-    }
-    return false;
+    return $query->execute();
 }
-?>
