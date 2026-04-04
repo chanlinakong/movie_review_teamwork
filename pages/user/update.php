@@ -83,5 +83,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <input type="password" class="form-control" id="pwdInput" name="pwdInput">
         <div class="invalid-feedback"></div>
     </div>
+<div class="d-flex justify-content-end">
     <button type="submit" class="btn btn-primary">Submit</button>
+</div>
 </form>

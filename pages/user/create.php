@@ -75,5 +75,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
       name="pwdInput">
     <div class="invalid-feedback"><?php echo $pwdErr; ?></div>
   </div>
-  <button type="submit" class="btn btn-primary">Submit</button>
+  <div class="d-flex justify-content-end">
+    <button type="submit" class="btn btn-primary">Submit</button>
+  </div>
 </form>
