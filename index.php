@@ -9,8 +9,19 @@ include './includes/navbar.inc.php';
 
 $non_logged_in_pages = ['login', 'register'];
 $landing_pages = ['user_site/home', 'user_site/movies', 'user_site/movie_detail'];
-$admin_pages = ['admin_site/dashboard','user/create', 'user/list', 'user/update', 'user/delete'];
-$user_pages = ['user_site/my_review', 'user_site/update_my_review', 'user_site/delete_my_review','user_site/my_watchlist','user_site/delete_my_watchlist'];
+$admin_pages = [
+    'admin_site/dashboard',
+    'admin_site/create',
+    'admin_site/delete',
+    'admin_site/list',
+    'admin_site/update',
+    'admin_site/review_list',
+    'admin_site/delete_review',
+    'user/create',
+    'user/list',
+    'user/update',
+    'user/delete'];
+$user_pages = ['user_site/my_review', 'user_site/update_my_review', 'user_site/delete_my_review'];
 $logged_in_pages = ['profile', ...$admin_pages, ...$user_pages];
 $pages = [...$non_logged_in_pages, 'logout', ...$logged_in_pages]; //array destructuring
 $page = '';

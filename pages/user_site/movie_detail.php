@@ -337,10 +337,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_watchlist'])) {
 
 </div>
 
-
-
-
-
 <script>
     // Get stars and hidden input
     const stars = document.querySelectorAll("#star-rating i");

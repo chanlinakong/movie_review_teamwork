@@ -16,9 +16,9 @@
                 <?php
                 $trending_movie = getTrendingMovie();
                 while ($row = $trending_movie->fetch_object()) {
-                    ?>
-                    <div class="movie-card">
-                        <div class="card movie-card border-0 shadow-sm bg-white">
+                ?>
+                    <div class="movie-card border-0">
+                        <div class="card border-0 shadow-none bg-transparent">
                             <div class="card-img-container position-relative">
                                 <a href="<?php echo $bashUrl . '?page=user_site/movie_detail&movie_id=' . $row->movie_id; ?>"
                                     class="movie-img" style="background-image: url('<?php echo $row->poster; ?>');">
@@ -60,9 +60,9 @@
                 <?php
                 $movies = getHighestRatedMovies();
                 while ($row = $movies->fetch_object()) {
-                    ?>
-                    <div class="movie-card">
-                        <div class="card border-0 shadow-sm bg-white">
+                ?>
+                    <div class="movie-card border-0">
+                        <div class="card border-0 shadow-none bg-transparent">
                             <div class="card-img-container position-relative">
                                 <a href="<?php echo $bashUrl . '?page=user_site/movie_detail&movie_id=' . $row->movie_id; ?>"
                                     class="movie-img" style="background-image: url('<?= $row->poster ?>');"></a>
@@ -110,9 +110,9 @@
                 <?php
                 $new_movies = getNewReleaseMovies();
                 while ($row = $new_movies->fetch_object()) {
-                    ?>
-                    <div class="movie-card">
-                        <div class="card border-0 shadow-sm bg-white">
+                ?>
+                    <div class="movie-card border-0">
+                        <div class="card border-0 shadow-none bg-transparent">
                             <div class="card-img-container position-relative">
                                 <a href="<?php echo $bashUrl . '?page=user_site/movie_detail&movie_id=' . $row->movie_id; ?>"
                                     class="movie-img" style="background-image: url('<?= $row->poster ?>');"></a>
