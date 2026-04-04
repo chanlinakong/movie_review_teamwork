@@ -5,9 +5,9 @@ $usernameErr = $nameErr = $pwdErr = $conPwdErr = '';
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
   $username = trim($_POST['usernameInput'] ?? ''); //trim($_POST['usernameInput'],$)=>trim $ on each side
-  $name     = trim($_POST['nameInput'] ?? '');
-  $pwd      = $_POST['pwdInput'] ?? '';
-  $conPwd   = $_POST['conPwdInput'] ?? '';
+  $name = trim($_POST['nameInput'] ?? '');
+  $pwd = $_POST['pwdInput'] ?? '';
+  $conPwd = $_POST['conPwdInput'] ?? '';
 
   if (empty($username)) {
     $usernameErr = "Please input username!";
@@ -43,46 +43,75 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 }
 ?>
 
-<form class="col-md-10 col-lg-6 mx-auto" method="post" action="?page=register">
-  <h3 class="mt-2">Register</h3>
-  <div class="mb-3">
-    <label for="usernameInput" class="form-label">Username</label>
-    <input type="text"
-      class="form-control <?php echo empty($usernameErr) ? '' : 'is-invalid'; ?>"
-      id="usernameInput"
-      name="usernameInput"
-      value="<?php echo empty($usernameErr) ? '' : htmlspecialchars($username); ?>">
-    <div class="invalid-feedback"><?php echo $usernameErr; ?></div>
-  </div>
+<div class="container d-flex align-items-center justify-content-center min-vh-100">
+  <div class="card shadow-lg border-0 rounded-4 p-4" style="max-width: 450px; width: 100%;">
 
-  <div class="mb-3">
-    <label for="nameInput" class="form-label">Name</label>
-    <input type="text"
-      class="form-control <?php echo empty($nameErr) ? '' : 'is-invalid'; ?>"
-      id="nameInput"
-      name="nameInput"
-      value="<?php echo empty($nameErr) ? '' : htmlspecialchars($name); ?>">
-    <div class="invalid-feedback"><?php echo $nameErr; ?></div>
-  </div>
+    <!-- Header -->
+    <div class="text-center mb-4">
+      <h3 class="fw-bold">Create Account</h3>
+      <p class="text-muted small">Sign up to get started</p>
+    </div>
 
-  <div class="mb-3">
-    <label for="pwdInput" class="form-label">Password</label>
-    <input type="password"
-      class="form-control <?php echo empty($pwdErr) ? '' : 'is-invalid'; ?>"
-      id="pwdInput"
-      name="pwdInput">
-    <div class="invalid-feedback"><?php echo $pwdErr; ?></div>
-  </div>
+    <form method="post" action="?page=register">
 
-  <div class="mb-3">
-    <label for="conPwdInput" class="form-label">Confirm Password</label>
-    <input type="password"
-      class="form-control <?php echo empty($conPwdErr) ? '' : 'is-invalid'; ?>"
-      id="conPwdInput"
-      name="conPwdInput">
-    <div class="invalid-feedback"><?php echo $conPwdErr; ?></div>
+      <!-- Username -->
+      <div class="mb-3">
+        <label for="usernameInput" class="form-label">Username</label>
+        <input type="text" class="form-control <?php echo empty($usernameErr) ? '' : 'is-invalid'; ?>"
+          id="usernameInput" name="usernameInput" placeholder="Enter username"
+          value="<?php echo empty($usernameErr) ? '' : htmlspecialchars($username); ?>">
+        <div class="invalid-feedback"><?php echo $usernameErr; ?></div>
+      </div>
+
+      <!-- Name -->
+      <div class="mb-3">
+        <label for="nameInput" class="form-label">Name</label>
+        <input type="text" class="form-control <?php echo empty($nameErr) ? '' : 'is-invalid'; ?>" id="nameInput"
+          name="nameInput" placeholder="Enter your name"
+          value="<?php echo empty($nameErr) ? '' : htmlspecialchars($name); ?>">
+        <div class="invalid-feedback"><?php echo $nameErr; ?></div>
+      </div>
+
+      <!-- Password -->
+      <div class="mb-3">
+        <label for="pwdInput" class="form-label">Password</label>
+        <input type="password" class="form-control <?php echo empty($pwdErr) ? '' : 'is-invalid'; ?>" id="pwdInput"
+          name="pwdInput" placeholder="Create password">
+        <div class="invalid-feedback"><?php echo $pwdErr; ?></div>
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="mb-2">
+        <label for="conPwdInput" class="form-label">Confirm Password</label>
+        <input type="password" class="form-control <?php echo empty($conPwdErr) ? '' : 'is-invalid'; ?>"
+          id="conPwdInput" name="conPwdInput" placeholder="Confirm password">
+        <div class="invalid-feedback"><?php echo $conPwdErr; ?></div>
+      </div>
+
+      <!-- Terms -->
+      <div class="form-check mb-3">
+        <input class="form-check-input" type="checkbox" id="terms">
+        <label class="form-check-label small" for="terms">
+          I agree to the terms & conditions
+        </label>
+      </div>
+
+      <!-- Submit -->
+      <div class="d-grid">
+        <button type="submit" class="btn btn-primary rounded-3">
+          Register
+        </button>
+      </div>
+
+    </form>
+
+    <!-- Footer -->
+    <div class="text-center mt-4">
+      <small class="text-muted">
+        Already have an account?
+        <a href="?page=login" class="text-decoration-none">Login</a>
+      </small>
+    </div>
+
   </div>
-  <div class="d-flex justify-content-end">
-      <button type="submit" class="btn btn-primary">Submit</button>
-  </div>
-</form>
+</div>

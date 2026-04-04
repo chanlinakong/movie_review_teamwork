@@ -31,22 +31,72 @@
   }
 ?>
 
-<form method="post" action="./?page=login" class="col-md-10 col-lg-6 mx-auto">
-  <h3>Login</h3>
-  <div class="mb-3">
-    <label for="username" class="form-label">Username</label>
-    <input type="text" class="form-control <?php  echo empty($usernameErr) ? '' : 'is-invalid'; ?>" id="username" aria-describedby="fill in username" name="username" value="<?php echo $username; ?>">
-    <div class="invalid-feedback"><?php echo $usernameErr; ?></div>
+<div class="container d-flex align-items-center justify-content-center min-vh-100">
+  <div class="card shadow-lg border-0 rounded-4 p-4" style="max-width: 420px; width: 100%;">
+    
+    <div class="text-center mb-4">
+      <h3 class="fw-bold">Welcome Back</h3>
+      <p class="text-muted small">Login to your account</p>
+    </div>
+
+    <form method="post" action="./?page=login">
+
+      <!-- Username -->
+      <div class="mb-3">
+        <label for="username" class="form-label">Username</label>
+        <input 
+          type="text" 
+          class="form-control <?php echo empty($usernameErr) ? '' : 'is-invalid'; ?>" 
+          id="username" 
+          name="username" 
+          placeholder="Enter your username"
+          value="<?php echo $username; ?>"
+        >
+        <div class="invalid-feedback"><?php echo $usernameErr; ?></div>
+      </div>
+
+      <!-- Password -->
+      <div class="mb-2">
+        <label for="passwd" class="form-label">Password</label>
+        <input 
+          type="password" 
+          class="form-control <?php echo empty($passwdErr) ? '' : 'is-invalid'; ?>" 
+          id="passwd" 
+          name="passwd"
+          placeholder="Enter your password"
+        >
+        <div class="invalid-feedback"><?php echo $passwdErr; ?></div>
+      </div>
+
+      <!-- Options -->
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" id="remember">
+          <label class="form-check-label small" for="remember">
+            Remember me
+          </label>
+        </div>
+        <a href="#" class="small text-decoration-none">Forgot password?</a>
+      </div>
+
+      <!-- Submit -->
+      <div class="d-grid">
+        <button type="submit" class="btn btn-primary rounded-3">
+          Login
+        </button>
+      </div>
+
+    </form>
+
+    <!-- Footer -->
+    <div class="text-center mt-4">
+      <small class="text-muted">
+        Don't have an account? <a href="./?page=register" class="text-decoration-none">Sign up</a>
+      </small>
+    </div>
+
   </div>
-  <div class="mb-3">
-    <label for="passwd" class="form-label">Password</label>
-    <input type="password" class="form-control <?php  echo empty($passwdErr) ? '' : 'is-invalid'; ?>" id="passwd" name="passwd">
-    <div class="invalid-feedback"><?php echo  $passwdErr; ?></div>
-  </div>
-  <div class="d-flex justify-content-end">
-      <button type="submit" class="btn btn-primary">Submit</button>
-  </div>
-</form>
+</div>
 <?php
 
 ?>

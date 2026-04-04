@@ -1,4 +1,14 @@
 
+::placeholder {
+  color: #9ca3af;   /* soft gray */
+  opacity: 1;
+  font-size: 0.95rem;
+}
+
+.form-control::placeholder {
+  color: #adb5bd;
+  font-style: italic;
+}
 .navbar {
     position: sticky;
     top: 0;
