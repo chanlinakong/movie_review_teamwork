@@ -1,9 +1,9 @@
 <?php
-// Check if a success message was set in the session
+
 $success = false;
 if (isset($_SESSION['movie_success'])) {
     $success = true;
-    unset($_SESSION['movie_success']); // Clear it so it only shows once
+    unset($_SESSION['movie_success']); 
 }
 
 $title = $date = $duration = $desc = $poster_path = $language_id = '';
@@ -51,14 +51,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $language_id = addNewLanguage($newLangName);
     }
 
-    if (empty($titleErr) && empty($dateErr) && empty($posterErr) && !empty($language_id)) {
-        if (addMovie($title, $date, $duration, $desc, $poster_path, $language_id)) {
-            // SET SESSION AND REDIRECT TO SELF
-            $_SESSION['movie_success'] = true;
-            header("Location: ./?page=admin_site/create");
-            exit;
-        }
-    }
+    // if (empty($titleErr) && empty($dateErr) && empty($posterErr) && !empty($language_id)) {
+    //     if (addMovie($title, $date, $duration, $desc, $poster_path, $language_id)) {
+    //         // SET SESSION AND REDIRECT TO SELF
+    //         $_SESSION['movie_success'] = true;
+    //         header("Location: ./?page=admin_site/create");
+    //         exit;
+    //     }
+    // }
 }
 $languages = getLanguages();
 ?>

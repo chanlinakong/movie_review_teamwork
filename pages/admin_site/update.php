@@ -55,6 +55,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     if (updateMovie($id, $title, $date, $duration, $desc, $poster, $lang)) {
         setMovieGenres($id, $selected_genres);
+         $current_genres = getMovieGenreIds($id);
     }
 
     if (empty($titleErr) && empty($dateErr) && empty($durationErr) && empty($descErr) && empty($posterErr) && empty($langErr)) {

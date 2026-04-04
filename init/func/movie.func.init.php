@@ -483,12 +483,18 @@ function addMovie($title, $date, $duration, $desc, $poster, $lang) {
     $poster = $db->real_escape_string($poster);
     $lang = (int)$lang;
 
-    return $db->query("
+    $sql = "
         INSERT INTO tbl_movies 
         (title, release_date, duration, description, poster, language_id, view)
         VALUES 
         ('$title', '$date', $duration, '$desc', '$poster', $lang, 0)
-    ");
+    ";
+
+    if ($db->query($sql)) {
+        return $db->insert_id;
+    } else {
+        return false;
+    }
 }
 function uploadPoster($file) {
     if (empty($file['name'])) {
@@ -555,15 +561,13 @@ function addNewLanguage($title) {
     global $db;
     $title = $db->real_escape_string($title);
     
-    // 1. Check if it already exists to avoid duplicates
     $check = $db->query("SELECT language_id FROM tbl_languages WHERE language_title = '$title' LIMIT 1");
     if ($check && $check->num_rows > 0) {
         return $check->fetch_object()->language_id;
     }
 
-    // 2. Insert new language
     $db->query("INSERT INTO tbl_languages (language_title) VALUES ('$title')");
-    return $db->insert_id; // Returns the new ID for the movie update
+    return $db->insert_id; 
 }
 
 function getMovieGenreIds($movie_id) {
@@ -577,12 +581,17 @@ function getMovieGenreIds($movie_id) {
 function setMovieGenres($movie_id, $genre_ids = []) {
     global $db;
     $movie_id = (int)$movie_id;
+
     $db->query("DELETE FROM tbl_movies_genres WHERE movie_id = $movie_id");
+
     if (!empty($genre_ids)) {
+        $stmt = $db->prepare("INSERT INTO tbl_movies_genres (movie_id, genre_id) VALUES (?, ?)");
         foreach ($genre_ids as $g_id) {
             $g_id = (int)$g_id;
-            $db->query("INSERT INTO tbl_movies_genres (movie_id, genre_id) VALUES ($movie_id, $g_id)");
+            $stmt->bind_param("ii", $movie_id, $g_id);
+            $stmt->execute();
         }
+        $stmt->close();
     }
 }
 ?>
