@@ -10,7 +10,7 @@ include './includes/navbar.inc.php';
 $non_logged_in_pages = ['login', 'register'];
 $landing_pages = ['user_site/home', 'user_site/movies', 'user_site/movie_detail'];
 $admin_pages = ['admin_site/dashboard','user/create', 'user/list', 'user/update', 'user/delete'];
-$user_pages = ['user_site/my_review', 'user_site/update_my_review', 'user_site/delete_my_review','user_site/my_watchlist'];
+$user_pages = ['user_site/my_review', 'user_site/update_my_review', 'user_site/delete_my_review','user_site/my_watchlist','user_site/delete_my_watchlist'];
 $logged_in_pages = ['profile', ...$admin_pages, ...$user_pages];
 $pages = [...$non_logged_in_pages, 'logout', ...$logged_in_pages]; //array destructuring
 $page = '';

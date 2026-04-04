@@ -1018,6 +1018,18 @@
         color: #000;
     }
 }
+/* Already in Watchlist */
+.btn-success {
+    background-color: #28a745;
+    border: none;
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+.btn-success:hover {
+    background-color: #28a745;
+}
+
 /* Responsive */
 @media screen and (max-width: 992px) {
   .movie-hero-content {

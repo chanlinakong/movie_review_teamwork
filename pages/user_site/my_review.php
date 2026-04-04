@@ -58,8 +58,8 @@ $my_reviews = getMovieReviewByUserId($user_id);
                         <!-- Actions -->
                         <div class="review-actions">
                             <a href="./?page=user_site/movie_detail&movie_id=<?= $review->movie_id ?>" class="btn-edit">Edit</a>
-                            <a href="./?page=user_site/delete_my_review&id=<?= $review->review_id ?>" class="btn-delete"
-                                onclick="return confirm('Delete this review?')">Delete</a>
+                            <a href="./?page=user_site/delete_my_review&id=<?= $review->review_id ?>"
+                                class="btn-delete">Delete</a>
                         </div>
                     </div>
 
@@ -79,3 +79,26 @@ $my_reviews = getMovieReviewByUserId($user_id);
     <?php } ?>
 
 </div>
+
+<script>
+    $(document).ready(function () {
+        $('.btn-delete').click(function (e) {
+            e.preventDefault();
+            Swal.fire({
+                title: "Delete this review?",
+                text: "Once deleted, you won't be able to recover this review.",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#3085d6",
+                cancelButtonColor: "#d33",
+                confirmButtonText: "Delete",
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = $(this).attr('href');
+                }
+            });
+
+        });
+    });
+
+</script>

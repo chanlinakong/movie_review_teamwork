@@ -1,19 +1,43 @@
 <?php
-$id = $_GET["id"];
+
+if(isset($_GET["id"])){
+    $id = $_GET["id"];
+}else{
+    header("Location: ./?page=user_site/my_review");
+    exit;
+}
 $targetReview = readReview($id);
 if ($targetReview == null) {
     header("Location: ./?page=user_site/my_review");
     exit;
 }
 
-if(deleteReview($id)) {
-    header("Location: ./?page=user_site/my_review");
-    exit;
-}else{
+if (deleteReview($id)) {
     echo '
-        <div class="alert alert-danger" role="alert">
-          Failed to Delete Review... 
-          <a href="./?page=user_site/my_review">Go Back</a>
-        </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            Swal.fire({
+                title: "Deleted!",
+                text: "Your review has been deleted successfully.",
+                icon: "success"
+            }).then(() => {
+                window.location.href = " ./?page=user_site/my_review";
+            });
+        });
+    </script>
+    ';
+} else {
+    echo '
+        <script>
+            document.addEventListener("DOMContentLoaded", function() {
+                Swal.fire({
+                    title: "Failed!",
+                    text: "Your review could not be deleted. Please try again.",
+                    icon: "error"
+                }).then(() => {
+                    window.location.href = "./?page=user_site/my_review";
+                });
+            });
+        </script>
     ';
 }

@@ -18,7 +18,7 @@ if (isset($_SESSION['user_id'])) {
 }
 $reviewedMovie = getUserReviewdMovie($movie_id, $user_id);
 $selectedRating = ($reviewedMovie !== null) ? $reviewedMovie->rating : 0;
-$review_text_err = $rating_err = "";
+$review_text_err = $rating_err =  $noChangeErr = "";
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if (loggedInUser() == null) {
         header("Location: ./?page=login");
@@ -36,30 +36,74 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $rating_err = "Require Rating...";
     }
 
-    if (empty($review_text_err) && empty($review_text_err)) {
+    if ($reviewedMovie !== null) {
+        if ($reviewedMovie->rating == $rating && $reviewedMovie->review_text == $review_text) {
+            $noChangeErr = "Nothing changed. Please update your review before submitting.";
+        }
+    }
+
+    if (empty($rating_err) && empty($review_text_err) && empty($noChangeErr)) {
         if ($reviewedMovie !== null) {
             if (updateReview($reviewedMovie->review_id, $rating, $review_text)) {
                 $rating = $review_text = "";
-                header("Location: ./?page=user_site/movie_detail&movie_id=$movie_id");
-                exit;
+                echo '
+                    <script>
+                        document.addEventListener("DOMContentLoaded", function() {
+                            Swal.fire({
+                                title: "Updated!",
+                                text: "Your review has been updated successfully.",
+                                icon: "success",
+                            }).then(() => {
+                                window.location.href = "?page=user_site/movie_detail&movie_id=' . htmlspecialchars($movie_id) . '";
+                            });
+                        });
+                    </script>
+                ';
             } else {
-                echo '<div class="container mt-3 w-100">
-                    <div class="alert alert-danger" role="alert">
-                        Something went wrong. Try Again.
-                    </div>
-                </div>';
+                echo '
+                    <script>
+                        document.addEventListener("DOMContentLoaded", function() {
+                            Swal.fire({
+                                title: "Failed!",
+                                text: "Your review could not be sent. Please try again.",
+                                icon: "error"
+                            }).then(() => {
+                               window.location.href = "?page=user_site/movie_detail&movie_id=' . htmlspecialchars($movie_id) . '";
+                            });
+                        });
+                    </script>
+                ';
             }
         } else {
             if (createReview($user_id, $movie_id, $rating, $review_text)) {
                 $rating = $review_text = "";
-                header("Location: ./?page=user_site/movie_detail&movie_id=$movie_id");
-                exit;
+                echo '
+                    <script>
+                        document.addEventListener("DOMContentLoaded", function() {
+                            Swal.fire({
+                                title: "Submitted!",
+                                text: "Your review has been posted successfully.",
+                                icon: "success",
+                            }).then(() => {
+                                window.location.href = "?page=user_site/movie_detail&movie_id=' . htmlspecialchars($movie_id) . '";
+                            });
+                        });
+                    </script>
+                ';
             } else {
-                echo '<div class="container mt-3 w-100">
-                    <div class="alert alert-danger" role="alert">
-                        Something went wrong. Try Again.
-                    </div>
-                </div>';
+                echo '
+                    <script>
+                        document.addEventListener("DOMContentLoaded", function() {
+                            Swal.fire({
+                                title: "Failed!",
+                                text: "Your review could not be sent. Please try again.",
+                                icon: "error"
+                            }).then(() => {
+                               window.location.href = "?page=user_site/movie_detail&movie_id=' . htmlspecialchars($movie_id) . '";
+                            });
+                        });
+                    </script>
+                ';
             }
         }
     }
@@ -67,7 +111,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_watchlist'])) {
     $movie_id = intval($_GET['movie_id']);
     addToWatchlist($_SESSION['user_id'], $movie_id);
-    header("Location: .?page=user_site/my_watchlist");
+    header("Location: ?page=user_site/movie_detail&movie_id=$movie_id");
     exit;
 }
 ?>
@@ -114,9 +158,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_watchlist'])) {
                     <button class="btn watch-btn">▶ Watch Now</button>
                     <form method="POST"
                         action="?page=user_site/movie_detail&movie_id=<?php echo $movie_detail->movie_id ?>">
-                        <button class="btn wishlist-btn" type="submit" name="add_watchlist">
-                            + Wishlist
-                        </button>
+                        <?php
+                        if (addedWatchlist($movie_detail->movie_id)) {
+                            ?>
+                            <button class="btn btn-success" disabled>
+                                ✔ Already in Watchlist
+                            </button>
+                        <?php } else { ?>
+                            <button class="btn wishlist-btn" type="submit" name="add_watchlist">
+                                + Watchlist
+                            </button>
+                        <?php } ?>
+
                     </form>
 
                 </div>
@@ -185,11 +238,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_watchlist'])) {
                     <div class="mb-3">
                         <label for="review_text" class="form-label">Your Review</label>
                         <textarea id="review_text" name="review_text"
-                            class="form-control <?php echo empty($review_text_err) ? '' : 'is-invalid'; ?>" rows="5"
+                            class="form-control <?php echo empty($review_text_err) && empty($noChangeErr) ? '' : 'is-invalid'; ?>" rows="5"
                             placeholder="Write your review here..."
                             required><?php echo $reviewedMovie == null ? '' : $reviewedMovie->review_text; ?></textarea>
+                        <div class="invalid-feedback"> <?php  if (!empty($review_text_err)) { echo $review_text_err; } elseif (!empty($noChangeErr)) { echo $noChangeErr; }?></div>
                     </div>
-                    <div class="invalid-feedback"><?php echo $review_text_err; ?></div>
                     <div class="d-flex justify-content-end">
                         <button type="submit" class="btn btn-primary">
                             <?php echo $reviewedMovie == null ? 'Submit' : 'Edit'; ?>

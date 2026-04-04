@@ -1,11 +1,4 @@
-<?php
-    if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['remove_watchlist'])) {
-    $movie_id = intval($_POST['movie_id']);
-    removeFromWatchlist($_SESSION['user_id'], $movie_id);
-    header("Location: " . $_SERVER['REQUEST_URI']);
-    exit;
-}
-?>
+
 <div class="watchlist-page container py-4">
     <h2 class="page-title">My Watchlist</h2>
 
@@ -25,7 +18,8 @@
                         <div class="watchlist-actions">
                             <form method="POST" action="">
                                 <input type="hidden" name="movie_id" value="<?= $movie->movie_id ?>">
-                                <button type="submit" name="remove_watchlist" class="btn-remove">Remove</button>
+                                <!-- <button type="submit" name="remove_watchlist" class="btn-remove">Remove</button> -->
+                                 <button href="./?page=user_site/delete_my_watchlist&id=<?= $movie->movie_id ?>" class="btn-remove">Remove</button>
                             </form>
                         </div>
                     </div>
@@ -36,3 +30,25 @@
         <?php endif; ?>
     </div>
 </div>
+<script>
+    $(document).ready(function () {
+        $('.btn-remove').click(function (e) {
+            e.preventDefault();
+            Swal.fire({
+                title: "Delete this watchlist?",
+                text: "Once deleted, you won't be able to recover this watchlist.",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#3085d6",
+                cancelButtonColor: "#d33",
+                confirmButtonText: "Delete",
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = $(this).attr('href');
+                }
+            });
+
+        });
+    });
+
+</script>
