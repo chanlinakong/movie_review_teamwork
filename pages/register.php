@@ -76,7 +76,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 ?>
 
 <div class="container d-flex align-items-center justify-content-center min-vh-100">
-  <div class="card shadow-lg border-0 rounded-4 p-4" style="max-width: 450px; width: 100%;">
+  <div class="card register-card shadow-lg border-0 rounded-4 p-4" style="max-width: 450px; width: 100%;">
 
     <!-- Header -->
     <div class="text-center mb-4">
@@ -139,9 +139,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     <!-- Footer -->
     <div class="text-center mt-4">
-      <small class="text-muted">
+      <small>
         Already have an account?
-        <a href="?page=login" class="text-decoration-none">Login</a>
+        <a href="?page=login" class="login-link text-decoration-none">Login</a>
       </small>
     </div>
 

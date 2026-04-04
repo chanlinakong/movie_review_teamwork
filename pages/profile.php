@@ -143,7 +143,7 @@ if (isset($_POST['deletePhoto'])) {
 
         <!-- Profile Photo -->
         <div class="col-md-5 col-lg-4">
-            <div class="card shadow-lg border-0 rounded-4 p-4 text-center me-5">
+            <div class="card profile-card shadow-lg border-0 rounded-4 p-4 text-center me-5">
 
                 <h5 class="fw-bold mb-3">Profile Picture</h5>
 
@@ -175,7 +175,7 @@ if (isset($_POST['deletePhoto'])) {
 
         <!-- Change Password -->
         <div class="col-md-6 col-lg-5 ms-5">
-            <div class="card shadow-lg border-0 rounded-4 p-4">
+            <div class="card profile-card shadow-lg border-0 rounded-4 p-4">
 
                 <h5 class="fw-bold mb-4">Change Password</h5>
 

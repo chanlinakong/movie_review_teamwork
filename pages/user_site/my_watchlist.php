@@ -11,7 +11,7 @@
                         <img src="<?= $movie->poster ?>" alt="<?= htmlspecialchars($movie->title) ?>">
                     </a>
                     <div class="watchlist-info">
-                        <h4><?= htmlspecialchars($movie->title) ?></h4>
+                        <h4 class="watchlist-movie-title"><?= htmlspecialchars($movie->title) ?></h4>
                         <p class="rating">⭐ <?= number_format($movie->avg_rating, 1) ?> / 5</p>
                         <p class="details"><?= date('Y', strtotime($movie->release_date)) ?> • <?= $movie->duration ?> min •
                             <?= $movie->language_title ?>

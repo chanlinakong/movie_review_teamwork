@@ -32,7 +32,7 @@
 ?>
 
 <div class="container d-flex align-items-center justify-content-center min-vh-100">
-  <div class="card shadow-lg border-0 rounded-4 p-4" style="max-width: 420px; width: 100%;">
+  <div class="card login-card shadow-lg border-0 rounded-4 p-4" style="max-width: 420px; width: 100%; ">
     
     <div class="text-center mb-4">
       <h3 class="fw-bold">Welcome Back</h3>
@@ -40,8 +40,6 @@
     </div>
 
     <form method="post" action="./?page=login">
-
-      <!-- Username -->
       <div class="mb-3">
         <label for="username" class="form-label">Username</label>
         <input 
@@ -55,7 +53,6 @@
         <div class="invalid-feedback"><?php echo $usernameErr; ?></div>
       </div>
 
-      <!-- Password -->
       <div class="mb-2">
         <label for="passwd" class="form-label">Password</label>
         <input 
@@ -68,7 +65,6 @@
         <div class="invalid-feedback"><?php echo $passwdErr; ?></div>
       </div>
 
-      <!-- Options -->
       <div class="d-flex justify-content-between align-items-center mb-3">
         <div class="form-check">
           <input class="form-check-input" type="checkbox" id="remember">
@@ -79,7 +75,6 @@
         <a href="#" class="small text-decoration-none">Forgot password?</a>
       </div>
 
-      <!-- Submit -->
       <div class="d-grid">
         <button type="submit" class="btn btn-primary rounded-3">
           Login
@@ -88,13 +83,11 @@
 
     </form>
 
-    <!-- Footer -->
     <div class="text-center mt-4">
-      <small class="text-muted">
-        Don't have an account? <a href="./?page=register" class="text-decoration-none">Sign up</a>
+      <small>
+        Don't have an account? <a href="./?page=register" class="signup-link text-decoration-none">Sign up</a>
       </small>
     </div>
-
   </div>
 </div>
 <?php

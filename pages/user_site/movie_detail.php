@@ -259,7 +259,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_watchlist'])) {
                 if ($movie_review !== null):
                     while ($review = $movie_review->fetch_object()):
                         ?>
-                        <div class="review-box mb-3 p-3 border rounded bg-light">
+                        <div class="review-box">
 
                             <!-- Username + Date -->
                             <div class="d-flex justify-content-between">
@@ -297,7 +297,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_watchlist'])) {
                 else:
                     ?>
                     <!-- No Reviews -->
-                    <div class="text-center p-4 mb-5 border rounded bg-light">
+                    <div class="text-center p-4 mb-5 border rounded bg-secondary">
                         <i class="far fa-comment-dots fa-2x text-muted mb-2"></i>
                         <?php if ($count == 0 && loggedInUser() && $reviewedMovie !== null) {
                             echo '<small class="text-muted">You are the first person to review this movie 🎬</small>';
@@ -338,22 +338,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_watchlist'])) {
 </div>
 
 <script>
-    // Get stars and hidden input
     const stars = document.querySelectorAll("#star-rating i");
     const ratingInput = document.getElementById("rating-value");
 
     stars.forEach((star, index) => {
-        // Highlight stars on hover
         star.addEventListener("mouseover", () => {
             highlightStars(index + 1);
         });
 
-        // Reset stars when mouse leaves
         star.addEventListener("mouseout", () => {
             highlightStars(ratingInput.value || 0);
         });
 
-        // Set rating on click
         star.addEventListener("click", () => {
             ratingInput.value = index + 1;
             highlightStars(index + 1);

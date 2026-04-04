@@ -20,7 +20,6 @@
     box-shadow: 0 4px 20px rgba(0,0,0,0.5);
 }
 
-
 .navbar-brand {
     font-size: 1.5rem;
     color: #ff3d3d !important;
@@ -115,7 +114,6 @@
 }
  /* End of nav bar style */
 
-
 /* Parent container for horizontal scroll */
 #popular_now_container,
 #new_release_container,
@@ -188,17 +186,6 @@
   font-size: 14px;
   color: #555;
 }
-.review-box {
-  padding: 15px;
-  border-radius: 10px;
-  background: #f8f9fa;
-  transition: 0.2s;
-}
-
-.review-box:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-}
 /* Movie Hero Background */
 .movie-hero {
   position: relative;
@@ -223,14 +210,6 @@
   flex-wrap: wrap;
 }
 
-/* .movie-detail-bg {
-    background: linear-gradient(
-        135deg,
-        #0f0f0f 0%,
-        #1a1a1a 40%,
-        #2a0f0f 100%
-    );
-} */
 .movie-detail-bg {
     background-image: url('/movie_review_teamwork/assets/movie_images/bg_image.jpg');
 }
@@ -306,14 +285,14 @@
   transition: all 0.3s;
 }
 
-.watch-btn {
-  background-color: #e50914;
-  color: #fff;
+.action-buttons .watch-btn {
+  background-color: #e50914 !important;
+  color: #fff !important;
 }
 
-.watch-btn:hover {
-  background-color: #ff1414;
-  transform: scale(1.05);
+.action-buttons .watch-btn:hover {
+  background-color: #ff1414 !important;
+  transform: scale(1.05) !important;
 }
 
 .wishlist-btn {
@@ -335,39 +314,40 @@
   gap: 15px;
 }
 
-.meta-card {
+.movie-meta-cards .meta-card {
   flex: 1 1 150px;
   min-width: 150px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(230, 230, 230, 0.1) !important;
   backdrop-filter: blur(8px);
   padding: 15px 20px;
   border-radius: 12px;
+  border-color: transparent !important;
   text-align: center;
   transition:
     transform 0.3s,
-    background 0.3s;
+    background 0.3s !important;
 }
 
-.meta-card:hover {
-  background: rgba(255, 255, 255, 0.15);
+.movie-meta-cards .meta-card:hover {
+  background: rgba(255, 255, 255, 0.15) !important;
   transform: translateY(-5px);
 }
 
-.meta-title {
+.movie-meta-cards .meta-card .meta-title {
   display: block;
   font-weight: 600;
   font-size: 0.85rem;
-  color: #ccc;
+  color: #ccc !important;
   margin-bottom: 5px;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 
-.meta-value {
+.movie-meta-cards .meta-card .meta-value {
   display: block;
   font-weight: 700;
   font-size: 1.05rem;
-  color: #fff;
+  color: #fff !important;
   word-wrap: break-word;
 }
 
@@ -773,11 +753,11 @@
 .similar-movies-section {
     margin: 10px 0 0px 50px;
     padding: 15px;
-    height: 650px; /* adjustable */
+    height: 650px; 
     display: flex;
     flex-direction: column;
-    color: #000; /* default text color for light mode */
-    background-color: var(--bg-section, #f8f9fa); /* light mode default */
+    color: #000; 
+    background-color: var(--bg-section, #f8f9fa);
     border-radius: 12px;
     box-shadow: 0 8px 20px rgba(0,0,0,0.1);
 }
@@ -1020,15 +1000,16 @@
     }
 }
 /* Already in Watchlist */
-.btn-success {
-    background-color: #28a745;
-    border: none;
-    cursor: not-allowed;
-    opacity: 0.8;
+.action-buttons .btn-success {
+    background-color: #28a745 !important;
+    border: none !important;
+    cursor: not-allowed !important;
+    opacity: 0.8 !important;
+    color: #efefef !important;
 }
 
-.btn-success:hover {
-    background-color: #28a745;
+.action-buttons .btn-success:hover {
+    background-color: #28a745 !important;
 }
 
 /* Responsive */
@@ -1054,18 +1035,61 @@
 
 }
 
-/* ==========================================================
-   CINEVERSE RED & BLACK THEME OVERRIDE
-   ========================================================== */
+.scroll-btn {
+    color: white;
+    border: none;
+    padding: 12px;
+    font-size: 18px;
+    cursor: pointer;
+}
 
-/* 1. FORCE DARK BACKGROUND FOR THE WHOLE APP */
+.scroll-btn:hover {
+    color: #b9b4b4;
+}
+
+.scroll-btn i {
+    pointer-events: none; 
+}
+
+
+/* FORCE DARK BACKGROUND FOR THE WHOLE APP */
 body, .movies-page, .movie-detail-bg {
     background-color: #0a0a0a !important;
     color: #ffffff !important;
 }
+/* Login Form */
+body .container .login-card, body .container .register-card, body .container .profile-card{
+    background: #565657 !important;
+    padding: 20px !important;
+}
 
-/* 2. THE 5 DASHBOARD BOXES: FORCE RED BACKGROUND */
-/* We target every possible class used in your dashboard.php */
+/* Signup link styling inside login card */
+.login-card .signup-link, .register-card .login-link {
+    color: #286fe8 !important;          
+    font-weight: bold;
+    text-decoration: none !important;
+}
+
+.login-card .signup-link:hover, .register-card .login-link:hover {
+    color: #025391 !important;         
+    text-decoration: underline !important;          
+}
+
+.login-card .form-control, .register-card .form-control, .profile-card .form-control {
+    background-color: white !important;
+    color: #000 !important;
+    border: 1px solid #555454 !important;
+}
+
+.login-card .form-control::placeholder, .register-card .form-control::placeholder,.profile-card .form-control::placeholder {
+    color: gray !important;
+}
+/* Watchlist Movie Title */
+.watchlist-movie-title {
+    color: #ffffff !important;
+}
+
+/* THE 5 DASHBOARD BOXES: FORCE RED BACKGROUND */
 .card-box, 
 .dashboard-card-white,
 .bg-total-movies, 
@@ -1080,7 +1104,7 @@ div.card.dashboard-card-white {
     box-shadow: 0 4px 15px rgba(0,0,0,0.5) !important;
 }
 
- /* 3. FORCE CONTENT INSIDE BOXES TO #DAD0D0 (SILVER/OFF-WHITE) */
+ /* FORCE CONTENT INSIDE BOXES TO #DAD0D0 (SILVER/OFF-WHITE) */
 .card-box h6, 
 .card-box h2,
 .card-box *, 
@@ -1094,27 +1118,25 @@ code {
     background-color: transparent !important;
     opacity: 1 !important;
     border: none !important;
-    -webkit-text-fill-color: #DAD0D0 !important; /* Forces color on some mobile browsers */
+    -webkit-text-fill-color: #DAD0D0 !important; 
 }
 
-/* 4. QUICK ACTIONS HOVER EFFECT */
+/* QUICK ACTIONS HOVER EFFECT */
 .list-group-item-action:hover {
-    background-color: rgba(255, 255, 255, 0.1) !important; /* Light glow instead of dark */
-    color: #ffffff !important; /* Pop to pure white on hover */
+    background-color: rgba(255, 255, 255, 0.1) !important; 
+    color: #ffffff !important;
     font-weight: bold;
 }
 
-/* 5. OVERRIDE BOOTSTRAP WHITE FOR DASHBOARD TITLES */
+/* OVERRIDE BOOTSTRAP WHITE FOR DASHBOARD TITLES */
 h2.fw-bold.text-white, 
 p.text-white,
 .container h2, 
 .container p {
-    color: #DAD0D0 !important;
+    /* color: #DAD0D0 !important; */
+    color: #ffffff !important;
     -webkit-text-fill-color: #DAD0D0 !important;
 }
-/* ==========================================================
-   ADMIN SITE: TABLES & FORMS RED THEME
-   ========================================================== */
 /* Target the table and all its cells */
 .table, 
 .table td, 
@@ -1145,12 +1167,12 @@ p.text-white,
 }
 
 .table thead.table-dark th {
-    background-color: #4a0a09 !important; /* Slightly lighter red for headers */
+    background-color: #4a0a09 !important; 
     border-bottom: 2px solid #690D0B !important;
     color: #ffffff !important;
 }
 
-/* 2. FORM & INPUT THEME (Create & Update) */
+/* FORM & INPUT THEME (Create & Update) */
 .form-control, .form-select, textarea {
     background-color: #1a1a1a !important;
     border: 1px solid #690D0B !important;
@@ -1169,7 +1191,7 @@ label {
     font-weight: bold;
 }
 
-/* 3. CARDS & CONTAINERS */
+/* CARDS & CONTAINERS */
 .bg-white.border {
     background-color: #1a1a1a !important;
     border: 1px solid #333 !important;
@@ -1181,25 +1203,23 @@ h3 {
     padding-left: 15px;
 }
 
-/* 4. BUTTONS - Custom Red */
+/* BUTTONS - Custom Red */
 .btn-primary {
     background-color: #690D0B !important;
     border-color: #690D0B !important;
 }
 
 .btn-primary:hover {
-    background-color: #8b0000 !important;
+    /* background-color: #8b0000 !important; */
+    background-color: #af1919 !important;
 }
 
-/* 5. FIX FOR TEXT-MUTED ON DARK BG */
+/* FIX FOR TEXT-MUTED ON DARK BG */
 .text-muted {
     color: #888 !important;
 }
-/* ==========================================================
-   CREATE & UPDATE PAGES: DARK FORM THEME
-   ========================================================== */
 
-/* 1. Target the Form Container */
+/* Target the Form Container */
 form.col-md-10.col-lg-6 {
     background-color: #121212 !important;
     padding: 30px;
@@ -1208,23 +1228,23 @@ form.col-md-10.col-lg-6 {
     box-shadow: 0 10px 30px rgba(0,0,0,0.5);
 }
 
-/* 2. Style Labels and Titles */
+/* Style Labels and Titles */
 form label, 
 form h3 {
     color: #DAD0D0 !important;
     font-weight: bold !important;
 }
 
-/* 3. Dark Inputs, Textarea, and Selects */
+/* Dark Inputs, Textarea, and Selects */
 .form-control, 
 .form-select, 
 textarea {
     background-color: #1a1a1a !important;
-    border: 1px solid #690D0B !important; /* Deep Red Border */
+    border: 1px solid #690D0B !important; 
     color: #DAD0D0 !important;
 }
 
-/* 4. Input Focus Effect */
+/* Input Focus Effect */
 .form-control:focus, 
 .form-select:focus, 
 textarea:focus {
@@ -1234,7 +1254,7 @@ textarea:focus {
     color: #ffffff !important;
 }
 
-/* 5. Poster Preview Styling */
+/* Poster Preview Styling */
 #posterPreview {
     border: 3px solid #690D0B !important;
     background-color: #1a1a1a !important;
@@ -1246,29 +1266,26 @@ textarea:focus {
     border-color: #8b0000 !important;
 }
 
-/* 6. Success/Error Message Tweak */
+/* Success/Error Message Tweak */
 .alert-success {
     background-color: #0f2d1a !important;
     color: #71dd9b !important;
     border: 1px solid #1e5a34 !important;
 }
-/* ==========================================================
-   BUTTON ALIGNMENT & "ADD NEW" STYLING
-   ========================================================== */
 
-/* 1. Make Edit and Delete buttons the same size */
+/* Make Edit and Delete buttons the same size */
 .table .btn-sm {
-    width: 80px !important; /* Forces both buttons to be exactly 80px wide */
+    width: 80px !important; 
     text-align: center;
     margin-right: 5px;
 }
 
-/* 2. Style "Add New" to match the "Account" navbar button */
+/* Style "Add New" to match the "Account" navbar button */
 /* Based on your teammate's navbar style */
 .btn-success, 
 a.btn-success[style*="border-radius: 50px;"] {
     background-color: transparent !important;
-    color: #ff4d4d !important; /* Matching the red tone of CineVerse logo */
+    color: #ff4d4d !important; 
     border: 2px solid #690D0B !important;
     border-radius: 50px !important;
     font-weight: bold !important;
@@ -1277,12 +1294,14 @@ a.btn-success[style*="border-radius: 50px;"] {
 
 .btn-success:hover,
 a.btn-success[style*="border-radius: 50px;"]:hover {
-    background-color: #690D0B !important;
+    /* background-color: #690D0B !important; */
     color: #ffffff !important;
-    border-color: #690D0B !important;
+    /* border-color: #690D0B !important; */
+    background-color: #0f8414 !important;
+    border-color: #0f8414 !important;
 }
 
-/* 3. Fix Table Text Color for Movie Titles */
+/* Fix Table Text Color for Movie Titles */
 .table td strong, 
 .table td .fw-bold {
     color: #DAD0D0 !important;
@@ -1292,7 +1311,7 @@ a.btn-success[style*="border-radius: 50px;"]:hover {
     display: inline-flex !important;
     align-items: center;
     justify-content: center;
-    height: 32px; /* Fixed height for consistency */
+    height: 32px;
     padding: 0 12px !important;
     line-height: 1 !important;
 }
@@ -1301,7 +1320,7 @@ a.btn-success[style*="border-radius: 50px;"]:hover {
 .table td:nth-child(4) {
     text-align: center !important;
     vertical-align: middle !important;
-    padding-right: 0 !important; /* Resets previous padding to allow true centering */
+    padding-right: 0 !important; 
 }
 
 /* Ensure buttons have equal width and are centered inside the cell */
@@ -1309,11 +1328,11 @@ a.btn-success[style*="border-radius: 50px;"]:hover {
     display: inline-flex !important;
     align-items: center;
     justify-content: center;
-    min-width: 80px; /* Keeps Edit and Delete the same size */
-    margin: 0 4px;   /* Adds a small gap between the two buttons */
-    height: 35px;    /* Keeps them vertically consistent */
+    min-width: 80px; 
+    margin: 0 4px;  
+    height: 35px;   
 }
-/* --- UNIVERSAL MOVIE CARD (Home & Movies Page) --- */
+/* UNIVERSAL MOVIE CARD (Home & Movies Page) */
 .movie-card, .movie-card-movies {
     background-color: #1a1a1a !important; 
     border: 1px solid #690D0B !important; 
@@ -1343,14 +1362,14 @@ a.btn-success[style*="border-radius: 50px;"]:hover {
     margin-right: 1rem;
     flex-shrink: 0;
 }
-/* --- UNIVERSAL REVIEW CARD (Detail & My Reviews) --- */
+/*  UNIVERSAL REVIEW CARD (Detail & My Reviews)  */
 .review-card, .review-box, .review-item, .my-review-card {
-    background-color: #1a1a1a !important; /* Matches your theme */
+    background-color: #1a1a1a !important; 
     border: 1px solid #690D0B !important;
     border-radius: 15px !important;
     padding: 20px !important;
     margin-bottom: 25px !important;
-    display: flex !important; /* Forces poster and text side-by-side */
+    display: flex !important; 
     color: #ffffff !important;
     box-shadow: 0 4px 15px rgba(0,0,0,0.3);
 }
@@ -1389,16 +1408,19 @@ body {
     font-weight: 500;
 }
 .movie-title, h2, h3, h5, .movie-info-movies h5 {
-    color: #ffffff !important; /* Pure white for titles */
+    color: #ffffff !important; 
 }
 /* --- MOVIE DETAIL & MY REVIEWS --- */
-.review-box, .review-card, .meta-card {
-    background-color: #111 !important; /* Slightly darker than cards */
-    border: 1px solid #690D0B !important; /* Dark Red border */
+/* .review-box, .review-card, .meta-card {
+    background-color: #111 !important; 
+    border: 1px solid #690D0B !important; 
     color: #DAD0D0 !important;
-}
-.review-text, .description, .text-muted {
-    color: #b0b0b0 !important; /* Dimmed text for descriptions */
+} */
+/* .review-text, .description, .text-muted {
+    color: #b0b0b0 !important; 
+} */
+.review-text, .text-muted {
+    color: #b0b0b0 !important; 
 }
 /* --- FORM ELEMENTS (Textarea & Search) --- */
 .form-control, .search-box, textarea {
@@ -1412,10 +1434,73 @@ body {
 }
 /* --- THE RED ACCENTS --- */
 .text-warning, .fa-star {
-    color: #FFD700 !important; /* Golden Color */
-    text-shadow: 0 0 8px rgba(255, 215, 0, 0.3); /* Adds a subtle "shine" */
+    color: #FFD700 !important;
+    text-shadow: 0 0 8px rgba(255, 215, 0, 0.3); 
 }
 .btn-primary, .genre-btn.active, .watch-btn {
     background-color: #690D0B !important;
     border: none !important;
+}
+
+ .review-card, .review-item, .my-review-card {
+    display: flex !important;
+}
+
+/* FIX review-box */
+.review-box {
+    display: block !important;
+}
+.review-box {
+    background-color: #1a1a1a !important;
+    border: 1px solid #690D0B !important;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 20px;
+    color: #DAD0D0;
+    transition: 0.2s;
+}
+.review-box:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(235, 226, 226, 0.2);
+} 
+
+/* Top row (username + date) */
+.review-box .d-flex {
+    align-items: center;
+}
+
+/* Username */
+.review-box strong {
+    color: #ffffff;
+    font-size: 0.95rem;
+}
+
+/* Date */
+.review-box small {
+    color: #888 !important;
+}
+
+/* Stars row */
+.review-box .mt-1 {
+    display: flex;
+    align-items: center;
+}
+
+/* Stars */
+.review-box i {
+    color: #FFD700 !important;
+    margin-right: 2px;
+}
+
+/* Rating number */
+.review-box span {
+    color: #aaa !important;
+    font-size: 0.9rem;
+}
+
+/* Review text */
+.review-box p {
+    color: #d1d1d1 !important;
+    margin-top: 8px;
+    line-height: 1.5;
 }

@@ -21,7 +21,7 @@ $admin_pages = [
     'user/list',
     'user/update',
     'user/delete'];
-$user_pages = ['user_site/my_review', 'user_site/update_my_review', 'user_site/delete_my_review'];
+$user_pages = ['user_site/my_review', 'user_site/update_my_review', 'user_site/delete_my_review','user_site/my_watchlist','user_site/delete_my_watchlist'];
 $logged_in_pages = ['profile', ...$admin_pages, ...$user_pages];
 $pages = [...$non_logged_in_pages, 'logout', ...$logged_in_pages]; //array destructuring
 $page = '';
