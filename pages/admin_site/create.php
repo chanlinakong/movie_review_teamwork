@@ -65,7 +65,7 @@ $languages = getLanguages();
 
 <?php if ($success): ?>
     <div class="alert alert-success alert-dismissible fade show" role="alert">
-        <strong>Success!</strong> Movie added.
+        <strong>Success!</strong> Movie added. <a href="./?page=admin_site/list">Movie List</a>
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
 <?php endif; ?>
